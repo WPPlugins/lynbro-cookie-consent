@@ -137,8 +137,36 @@ function lynbro_cookie_consent_log_register_rest() {
 add_action( 'rest_api_init', 'lynbro_cookie_consent_log_register_rest' );
 
 /**
- * Permission callback: verify the front-end nonce. Visitors are anonymous, so
- * we rely on a nonce (CSRF protection) rather than capability checks.
+ * Let anonymous requests to this plugin's public endpoints through when they
+ * carry an expired REST nonce.
+ *
+ * Pages cached before 0.4.7 still embed the nonce and send it; WordPress
+ * rejects an invalid nonce with rest_cookie_invalid_nonce before the
+ * permission callbacks run, so those visitors' records were lost until the
+ * page cache expired. Applies only to the consent log and stats routes, and
+ * only when nobody is logged in: the request then runs as user 0 either way.
+ *
+ * @param WP_Error|null|true $result Authentication result so far.
+ * @return WP_Error|null|true
+ */
+function lynbro_cookie_consent_rest_stale_nonce( $result ) {
+	if ( ! is_wp_error( $result ) || 'rest_cookie_invalid_nonce' !== $result->get_error_code() || is_user_logged_in() ) {
+		return $result;
+	}
+	$route = isset( $GLOBALS['wp']->query_vars['rest_route'] ) ? (string) $GLOBALS['wp']->query_vars['rest_route'] : '';
+	if ( 0 === strpos( $route, '/lynbro-cookie-consent/v1/consent' ) || 0 === strpos( $route, '/lynbro-cc/v1/stat' ) ) {
+		return null;
+	}
+	return $result;
+}
+add_filter( 'rest_authentication_errors', 'lynbro_cookie_consent_rest_stale_nonce', 110 );
+
+/**
+ * Permission callback. Anonymous visitors need no nonce: theirs is identical
+ * for everyone and public in the page HTML, so it protects nothing, and once a
+ * page cache serves it past its lifetime every record was rejected. Logged-in
+ * users still send and verify one. The rate limit and strict validation of
+ * the body guard the endpoint for everyone.
  *
  * @param WP_REST_Request $request Request.
  * @return bool|WP_Error
@@ -148,7 +176,7 @@ function lynbro_cookie_consent_log_rest_permission( $request ) {
 		return new WP_Error( 'lynbro_cc_log_disabled', __( 'Consent logging is disabled.', 'lynbro-cookie-consent' ), array( 'status' => 403 ) );
 	}
 	$nonce = $request->get_header( 'X-WP-Nonce' );
-	if ( ! $nonce || ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
+	if ( is_user_logged_in() && ( ! $nonce || ! wp_verify_nonce( $nonce, 'wp_rest' ) ) ) {
 		return new WP_Error( 'lynbro_cc_bad_nonce', __( 'Invalid security token.', 'lynbro-cookie-consent' ), array( 'status' => 403 ) );
 	}
 	if ( ! lynbro_cookie_consent_log_rate_ok() ) {

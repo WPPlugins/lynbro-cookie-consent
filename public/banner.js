@@ -406,13 +406,16 @@
 		if ( ! cfg.log || ! cfg.restUrl || ! window.fetch ) {
 			return;
 		}
+		// Only logged-in users get a nonce; sending an empty or stale one from an
+		// anonymous visitor makes WordPress reject the request itself.
+		var headers = { 'Content-Type': 'application/json' };
+		if ( cfg.restNonce ) {
+			headers[ 'X-WP-Nonce' ] = cfg.restNonce;
+		}
 		try {
 			window.fetch( cfg.restUrl, {
 				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-					'X-WP-Nonce': cfg.restNonce || ''
-				},
+				headers: headers,
 				body: JSON.stringify( {
 					consent_id: ( window.crypto && window.crypto.randomUUID ) ? window.crypto.randomUUID() : '',
 					method: method,
@@ -440,11 +443,14 @@
 			lang: ( navigator && navigator.language ) ? navigator.language : '',
 			tta: ( typeof tta === 'number' && tta > 0 ) ? Math.round( tta ) : 0
 		};
-		// A light nonce (wp_rest) protects the endpoint; it travels as a query arg
-		// because sendBeacon cannot set custom headers.
-		var url = cfg.statUrl +
-			( cfg.statUrl.indexOf( '?' ) === -1 ? '?' : '&' ) +
-			'_wpnonce=' + encodeURIComponent( cfg.restNonce || '' );
+		// Logged-in users send their nonce as a query arg (sendBeacon cannot set
+		// custom headers); anonymous visitors send none.
+		var url = cfg.statUrl;
+		var headers = { 'Content-Type': 'application/json' };
+		if ( cfg.restNonce ) {
+			url += ( url.indexOf( '?' ) === -1 ? '?' : '&' ) + '_wpnonce=' + encodeURIComponent( cfg.restNonce );
+			headers[ 'X-WP-Nonce' ] = cfg.restNonce;
+		}
 
 		try {
 			if ( navigator && typeof navigator.sendBeacon === 'function' ) {
@@ -460,7 +466,7 @@
 			try {
 				window.fetch( cfg.statUrl, {
 					method: 'POST',
-					headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.restNonce || '' },
+					headers: headers,
 					body: JSON.stringify( payload ),
 					credentials: 'same-origin',
 					keepalive: true

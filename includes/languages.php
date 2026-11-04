@@ -69,8 +69,12 @@ function lynbro_cookie_consent_sanitize_locale( $locale ) {
 function lynbro_cookie_consent_available_locales() {
 	$locales = array( 'en_US' => lynbro_cookie_consent_locale_label( 'en_US' ) );
 
-	$dir = LYNBRO_COOKIE_CONSENT_DIR . 'languages/';
-	$mo  = glob( $dir . 'lynbro-cookie-consent-*.mo' );
+	// Bundled files plus WordPress.org language packs (the release ZIP has none).
+	$mo = glob( LYNBRO_COOKIE_CONSENT_DIR . 'languages/lynbro-cookie-consent-*.mo' );
+	if ( defined( 'WP_LANG_DIR' ) ) {
+		$packs = glob( trailingslashit( WP_LANG_DIR ) . 'plugins/lynbro-cookie-consent-*.mo' );
+		$mo    = array_merge( is_array( $mo ) ? $mo : array(), is_array( $packs ) ? $packs : array() );
+	}
 	if ( is_array( $mo ) ) {
 		foreach ( $mo as $path ) {
 			$file   = basename( $path, '.mo' );
@@ -295,6 +299,10 @@ function lynbro_cookie_consent_string_catalog() {
 			'default' => __( 'Read more', 'lynbro-cookie-consent' ),
 			'label'   => __( '"Read more" link', 'lynbro-cookie-consent' ),
 		),
+		'alwaysOn'     => array(
+			'default' => __( 'Always on', 'lynbro-cookie-consent' ),
+			'label'   => __( '"Always on" badge on necessary cookies', 'lynbro-cookie-consent' ),
+		),
 	);
 
 	// Category names + descriptions, so they can be overridden per language too.
@@ -352,16 +360,33 @@ function lynbro_cookie_consent_strings_for_locale( $locale ) {
 	// applies the .mo files bundled inside this plugin (neither for a switched
 	// locale nor before the plugin is published). Reading the file ourselves is
 	// deterministic and cache-proof.
+	// The release ZIP ships no .mo files (WordPress.org serves them as language
+	// packs into wp-content/languages/plugins/), so look there and in the
+	// on-demand uploads directory too, not only inside the plugin folder.
 	$mo = null;
 	if ( '' !== $locale && $locale !== 'en_US' ) {
-		$mofile = LYNBRO_COOKIE_CONSENT_DIR . 'languages/lynbro-cookie-consent-' . $locale . '.mo';
-		if ( is_readable( $mofile ) ) {
+		$basename   = 'lynbro-cookie-consent-' . $locale . '.mo';
+		$candidates = array( LYNBRO_COOKIE_CONSENT_DIR . 'languages/' . $basename );
+		if ( defined( 'WP_LANG_DIR' ) ) {
+			$candidates[] = trailingslashit( WP_LANG_DIR ) . 'plugins/' . $basename;
+		}
+		if ( function_exists( 'lynbro_cookie_consent_i18n_uploads_dir' ) ) {
+			$uploads_dir = lynbro_cookie_consent_i18n_uploads_dir();
+			if ( '' !== $uploads_dir ) {
+				$candidates[] = $uploads_dir . $basename;
+			}
+		}
+		foreach ( $candidates as $mofile ) {
+			if ( ! is_readable( $mofile ) ) {
+				continue;
+			}
 			if ( ! class_exists( 'MO' ) ) {
 				require_once ABSPATH . WPINC . '/pomo/mo.php';
 			}
 			$reader = new MO();
 			if ( $reader->import_from_file( $mofile ) ) {
 				$mo = $reader;
+				break;
 			}
 		}
 	}
@@ -490,7 +515,7 @@ function lynbro_cookie_consent_save_languages() {
 
 	$redirect = add_query_arg(
 		array( 'page' => 'lynbro-cookie-consent' ),
-		admin_url( 'options-general.php' )
+		admin_url( 'admin.php' )
 	);
 
 	// Offered locales (multi-select).
@@ -530,7 +555,7 @@ function lynbro_cookie_consent_save_languages() {
 add_action( 'admin_post_lynbro_cookie_consent_save_languages', 'lynbro_cookie_consent_save_languages' );
 
 /**
- * Admin notice after saving languages.
+ * Message on our settings page after saving languages.
  *
  * @return void
  */
@@ -543,4 +568,4 @@ function lynbro_cookie_consent_languages_notice() {
 		esc_html__( 'Language settings saved.', 'lynbro-cookie-consent' )
 	);
 }
-add_action( 'admin_notices', 'lynbro_cookie_consent_languages_notice' );
+add_action( 'lynbro_cookie_consent_page_notices', 'lynbro_cookie_consent_languages_notice' );

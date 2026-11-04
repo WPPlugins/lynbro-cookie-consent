@@ -2,9 +2,9 @@
 Contributors: lynbro
 Tags: cookie consent, cookie banner, cookie notice, gdpr, consent mode
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.6
+Stable tag: 0.4.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -257,6 +257,34 @@ plugin's role is to gate them, not to add them.
 
 == Changelog ==
 
+= 0.4.11 =
+* Blocked embeds without width/height attributes (e.g. the Elementor Google Maps widget) get a 300px placeholder instead of a 16:9 box that pushed the page content far below the fold.
+* Placeholder text no longer overlaps when a page builder sets line-height 0 on the embed wrapper.
+* Width/height inside an embed's URL are no longer mistaken for its size.
+
+= 0.4.10 =
+* Banner statistics over the per-visitor limit are dropped quietly (204) instead of a 429 that showed as a console error.
+
+= 0.4.9 =
+* Fix: in the box layout the banner had an empty gap above the buttons on wide screens.
+* The keyboard focus ring follows the banner colours instead of a fixed blue.
+* Fix: the "Always on" badge now switches language with the rest of the banner.
+
+= 0.4.8 =
+* Fix: the banner could switch to English on a non-English site when the
+  translations came from WordPress.org language packs instead of files inside
+  the plugin folder. Language packs and downloaded translations are now used
+  for the banner text too.
+
+= 0.4.7 =
+* Fix: on sites with a page cache, consent records and banner statistics from
+  visitors could be silently rejected once the cached page was older than a day
+  (the security token embedded in the page had expired). Anonymous visitors no
+  longer need that token; the endpoints stay rate-limited and validate every
+  field. Logged-in users are checked as before.
+* Fix: pages already cached with an expired token record consent again right
+  after the update, without waiting for the cache to clear.
+
 = 0.4.6 =
 * Translations: refreshed and quality-reviewed all 35 bundled languages for more
   natural, glossary-consistent wording.
@@ -347,6 +375,10 @@ plugin's role is to gate them, not to add them.
   Mode v2, geo-aware consent modes, shortcode, accessibility, English + Danish.
 
 == Upgrade Notice ==
+
+= 0.4.7 =
+Consent records were lost on cached pages older than a day. Update to keep the
+consent log complete.
 
 = 0.4.3 =
 Compliance update for the WordPress.org review: tracker blocking no longer emits
