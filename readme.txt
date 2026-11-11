@@ -4,7 +4,7 @@ Tags: cookie consent, cookie banner, cookie notice, gdpr, consent mode
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.11
+Stable tag: 0.4.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -257,6 +257,9 @@ plugin's role is to gate them, not to add them.
 
 == Changelog ==
 
+= 0.4.12 =
+* Fix: every consent record was counted twice against the per-visitor limit (WordPress asks the permission check again while building the Allow header), so after 15 decisions a minute from one address – an office, a school, a mobile network – further records were refused instead of after 30.
+
 = 0.4.11 =
 * Blocked embeds without width/height attributes (e.g. the Elementor Google Maps widget) get a 300px placeholder instead of a 16:9 box that pushed the page content far below the fold.
 * Placeholder text no longer overlaps when a page builder sets line-height 0 on the embed wrapper.
@@ -375,6 +378,9 @@ plugin's role is to gate them, not to add them.
   Mode v2, geo-aware consent modes, shortcode, accessibility, English + Danish.
 
 == Upgrade Notice ==
+
+= 0.4.12 =
+Consent records from visitors who share one address (offices, mobile networks) are no longer refused at half the limit.
 
 = 0.4.7 =
 Consent records were lost on cached pages older than a day. Update to keep the

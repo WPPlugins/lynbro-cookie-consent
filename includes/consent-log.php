@@ -172,6 +172,34 @@ add_filter( 'rest_authentication_errors', 'lynbro_cookie_consent_rest_stale_nonc
  * @return bool|WP_Error
  */
 function lynbro_cookie_consent_log_rest_permission( $request ) {
+	// WordPress runs the permission callback a second time for the same request
+	// while building the Allow header (rest_send_allow_header). Counting on both
+	// calls charged every record twice, so a visitor (or a whole office behind one
+	// address) lost records after 15 a minute instead of 30. One verdict per request;
+	// The request object is kept with its verdict, so its id cannot be reused
+	// by a later request in the same process (tests, batch dispatch).
+	static $verdicts = array();
+	if ( ! is_object( $request ) ) {
+		return lynbro_cookie_consent_log_rest_verdict( $request );
+	}
+	$id = spl_object_hash( $request );
+	if ( isset( $verdicts[ $id ] ) && $verdicts[ $id ][0] === $request ) {
+		return $verdicts[ $id ][1];
+	}
+	if ( count( $verdicts ) > 50 ) {
+		$verdicts = array();
+	}
+	$verdicts[ $id ] = array( $request, lynbro_cookie_consent_log_rest_verdict( $request ) );
+	return $verdicts[ $id ][1];
+}
+
+/**
+ * The permission decision itself (logging on, nonce for logged-in users, rate).
+ *
+ * @param WP_REST_Request $request Request.
+ * @return bool|WP_Error
+ */
+function lynbro_cookie_consent_log_rest_verdict( $request ) {
 	if ( empty( lynbro_cookie_consent_get_option( 'consent_log', 1 ) ) ) {
 		return new WP_Error( 'lynbro_cc_log_disabled', __( 'Consent logging is disabled.', 'lynbro-cookie-consent' ), array( 'status' => 403 ) );
 	}

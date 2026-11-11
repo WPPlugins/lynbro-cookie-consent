@@ -75,10 +75,10 @@
       "wporg": false
     },
     {
-      "slug": "lynbro-antispam",
+      "slug": "lynbro-antispam-guard",
       "name": "Anti-Spam",
       "icon": "🛡️",
-      "tagline": "Twelve spam checks that run on your own server. No account, no subscription, and every block says why.",
+      "tagline": "Spam checks that run on your own server. No account, no subscription, every block says why — and a held message is never lost.",
       "menu_position": 30,
       "wporg": false
     },
@@ -115,10 +115,10 @@
       "wporg": false
     },
     {
-      "slug": "lynbro-accessibility",
+      "slug": "lynbro-accessibility-checker",
       "name": "Accessibility",
       "icon": "♿",
-      "tagline": "Real accessibility fixes rather than an overlay, plus a toolbar your visitors control.",
+      "tagline": "Scan every page against WCAG 2.2 AA and fix what can be fixed safely. No overlay, no page limit.",
       "menu_position": 40,
       "wporg": false
     },
@@ -131,12 +131,12 @@
       "wporg": false
     },
     {
-      "slug": "lynbro-smtp",
-      "name": "SMTP",
+      "slug": "lynbro-smtp-mailer",
+      "name": "SMTP Mailer",
       "icon": "✉️",
-      "tagline": "Reliable WordPress email through your own SMTP server, with the password encrypted at rest.",
+      "tagline": "WordPress email through your own SMTP server — with an email log, resend, a backup connection and failure alerts.",
       "menu_position": 52,
-      "wporg": false
+      "wporg": true
     },
     {
       "slug": "lynbro-social-feed",
