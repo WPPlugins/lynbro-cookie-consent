@@ -26,7 +26,7 @@
  *   priority 1 version_compare picks the newest and loads only that one.
  *
  * ⚠️ The token lynbro-cookie-consent below is replaced with the plugin's text domain, and
- * 1.0.2 / 1_0_2 with this shell's version, by
+ * 1.1.2 / 1_1_2 with this shell's version, by
  * tools/sync_lynbro_core.py when the directory is copied into a plugin.
  *
  * @package lynbro-core
@@ -165,7 +165,67 @@ if ( ! class_exists( 'Lynbro_Core_Versions', false ) ) {
 	}
 }
 
-if ( ! function_exists( 'lynbro_core_register_1_0_2' ) ) {
+if ( ! function_exists( 'lynbro_core_note_success' ) ) {
+
+	/**
+	 * Tell the suite that a plugin just did its job for this site.
+	 *
+	 * ⚠️ FROZEN FOREVER, like the registry above: this function is guarded by a
+	 * plain function_exists(), so whichever copy loads first defines it for
+	 * everybody. It therefore does nothing but fire an action — the code that
+	 * listens to the action is version-qualified below and free to change.
+	 *
+	 * Safe to call from anywhere: the front end, cron, REST, a form handler.
+	 * The admin implementation (lynbro-core.php) does not need to be loaded.
+	 * A plugin calls it on the first real success it sees — a spam message
+	 * held, a backup written, a mail delivered — and the shared review request
+	 * waits for that signal (plus two weeks of use) before it ever asks.
+	 *
+	 *     if ( function_exists( 'lynbro_core_note_success' ) ) {
+	 *         lynbro_core_note_success( 'lynbro-antispam-guard' );
+	 *     }
+	 *
+	 * @param string $plugin Plugin slug (folder name), as in lynbro-suite.json.
+	 * @return void
+	 */
+	function lynbro_core_note_success( $plugin ) {
+		do_action( 'lynbro_core_success', (string) $plugin );
+	}
+}
+
+if ( ! function_exists( 'lynbro_core_register_1_1_2' ) ) {
+
+	/**
+	 * Record a plugin's first success. Listens to lynbro_core_success.
+	 *
+	 * Every version of the shell from 1.1.0 on adds its own listener (the name
+	 * is version-qualified), so on a site with two versions it runs twice — and
+	 * it is idempotent for exactly that reason: once a plugin has a success
+	 * time, nothing is written again. That also keeps it to one database write
+	 * per plugin, ever, however often the plugin reports.
+	 *
+	 * The option's shape is shared by every version and may only grow:
+	 * lynbro_core_usage = array( slug => array( 'first_seen' => int, 'success' => int ) ).
+	 *
+	 * @param string $plugin Plugin slug.
+	 * @return void
+	 */
+	function lynbro_core_record_success_1_1_2( $plugin ) {
+		$plugin = sanitize_key( (string) $plugin );
+		if ( '' === $plugin ) {
+			return;
+		}
+		$usage = get_option( 'lynbro_core_usage', array() );
+		$usage = is_array( $usage ) ? $usage : array();
+		if ( ! empty( $usage[ $plugin ]['success'] ) ) {
+			return;
+		}
+		$row             = isset( $usage[ $plugin ] ) && is_array( $usage[ $plugin ] ) ? $usage[ $plugin ] : array();
+		$row['success']  = time();
+		$usage[ $plugin ] = $row;
+		update_option( 'lynbro_core_usage', $usage, true );
+	}
+	add_action( 'lynbro_core_success', 'lynbro_core_record_success_1_1_2' );
 
 	/**
 	 * Announce this copy of the shell.
@@ -175,8 +235,8 @@ if ( ! function_exists( 'lynbro_core_register_1_0_2' ) ) {
 	 *
 	 * @return void
 	 */
-	function lynbro_core_register_1_0_2() {
-		Lynbro_Core_Versions::instance()->register( '1.0.2', __DIR__ . '/lynbro-core.php' );
+	function lynbro_core_register_1_1_2() {
+		Lynbro_Core_Versions::instance()->register( '1.1.2', __DIR__ . '/lynbro-core.php' );
 	}
 
 	if ( did_action( 'plugins_loaded' ) ) {
@@ -185,12 +245,12 @@ if ( ! function_exists( 'lynbro_core_register_1_0_2' ) ) {
 		// election that has already been decided. Loading the shell at file
 		// scope keeps a plugin in the running; that is why every Lynbro plugin
 		// requires it from the top level of its main file.
-		lynbro_core_register_1_0_2();
+		lynbro_core_register_1_1_2();
 		if ( is_admin() ) {
 			Lynbro_Core_Versions::initialize_latest_version();
 		}
 	} else {
-		add_action( 'plugins_loaded', 'lynbro_core_register_1_0_2', 0 );
+		add_action( 'plugins_loaded', 'lynbro_core_register_1_1_2', 0 );
 
 		// Everything the shell provides is a wp-admin screen, and it is carried
 		// by a dozen plugins at once, so a front-end request should not pay for

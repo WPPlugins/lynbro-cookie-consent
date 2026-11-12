@@ -4,7 +4,7 @@ Tags: cookie consent, cookie banner, cookie notice, gdpr, consent mode
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.12
+Stable tag: 0.4.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -255,7 +255,37 @@ Google Analytics, Meta Pixel or a YouTube video) continue to contact their own
 providers — but only after the visitor grants the matching consent category. This
 plugin's role is to gate them, not to add them.
 
+**WordPress.org plugin directory (the shared Lynbro "Our plugins" screen).**
+Apart from the above, one request goes to WordPress.org, from every Lynbro plugin
+alike: when an administrator who may install plugins opens Lynbro → Our plugins,
+the screen asks the WordPress.org Plugin Directory API
+(https://api.wordpress.org/plugins/info/1.2/) which Lynbro plugins are listed,
+through WordPress core's own `plugins_api()` — the same call the Plugins → Add New
+screen makes.
+
+* **What is sent:** the query (plugins by the author "lynbro"), plus what WordPress
+  core adds to every request to WordPress.org: your WordPress version, the admin
+  language and, in the User-Agent, your site address. Nothing about your visitors,
+  users or content.
+* **When:** only on that screen, at most once a day (the answer is cached for a day;
+  after a failed request, an hour). No other screen and no visitor request triggers it.
+* Installing a suggested plugin uses WordPress core's own installer, which downloads
+  the plugin from downloads.wordpress.org — only when you click "Install now".
+* WordPress.org [Terms of Service](https://wordpress.org/about/terms-of-service/) ·
+  [Privacy Policy](https://wordpress.org/about/privacy/)
+
 == Changelog ==
+
+= 0.4.14 =
+* Readme: External Services now names the one WordPress.org request the shared "Our plugins" screen makes — what is sent, when, and the WordPress.org terms and privacy policy.
+* The plugin names and descriptions on "Our plugins" and in the suggestions are translatable.
+* Links on Lynbro screens use the darker brand green, which meets WCAG AA contrast on the admin background.
+
+= 0.4.13 =
+* Shared Lynbro admin 1.1.0: after two weeks of use and a first success (for example settings saved), this plugin's own screen asks once, politely and without stars, whether it is doing its job. Answers are per user: "Maybe later" or "Don't ask again", and only one Lynbro plugin asks in any 30 days.
+* A small "Suggested for this site" block under the plugin's main screen lists Lynbro plugins that fit what the site already uses (WooCommerce, forms, a Danish setup …), with the reason. It can be hidden; nothing installs on its own and nothing is sent anywhere.
+* Tab labels on Lynbro screens meet WCAG AA contrast.
+* Lynbro admin screens now read the plugin's bundled translations (languages/) when WordPress has no language pack for it, so a Danish admin sees Danish instead of English.
 
 = 0.4.12 =
 * Fix: every consent record was counted twice against the per-visitor limit (WordPress asks the permission check again while building the Allow header), so after 15 decisions a minute from one address – an office, a school, a mobile network – further records were refused instead of after 30.

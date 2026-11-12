@@ -1,5 +1,5 @@
 {
-  "_comment": "The Lynbro suite. Canonical source: plugins/_shared/lynbro-core/lynbro-suite.json, copied verbatim into every plugin by tools/sync_lynbro_core.py. Data, not code: the shell reads it for the 'Our plugins' cards and for the order of the shared menu, and corrects 'wporg' against the live wordpress.org listing at runtime. Refresh the flags with: python tools/sync_lynbro_core.py --refresh 'shell': false marks a suite plugin that does not load the shared shell yet (no copy is written into it; it still appears among the cards).",
+  "_comment": "The Lynbro suite. Canonical source: plugins/_shared/lynbro-core/lynbro-suite.json, copied verbatim into every plugin by tools/sync_lynbro_core.py. Data, not code: the shell reads it for the 'Our plugins' cards and for the order of the shared menu, and corrects 'wporg' against the live wordpress.org listing at runtime. Refresh the flags with: python tools/sync_lynbro_core.py --refresh 'shell': false marks a suite plugin that does not load the shared shell yet (no copy is written into it; it still appears among the cards). 'fits' lists when the plugin is suggested to a site that does not have it yet: each rule is a signal name, or several joined with '+' that must all hold. Signals (computed locally by Lynbro_Core_Feedback::site_signals): woocommerce, forms, danish, comments, tracking, accounts.",
   "version": 1,
   "plugins": [
     {
@@ -48,7 +48,11 @@
       "icon": "✅",
       "tagline": "Catch mistyped e-mail domains and bad phone numbers, and confirm them with a one-time code by e-mail or SMS.",
       "menu_position": 17,
-      "wporg": false
+      "wporg": false,
+      "fits": [
+        "forms",
+        "woocommerce"
+      ]
     },
     {
       "slug": "lynbro-cache",
@@ -80,7 +84,11 @@
       "icon": "🛡️",
       "tagline": "Spam checks that run on your own server. No account, no subscription, every block says why — and a held message is never lost.",
       "menu_position": 30,
-      "wporg": false
+      "wporg": false,
+      "fits": [
+        "forms",
+        "comments"
+      ]
     },
     {
       "slug": "lynbro-login-guard",
@@ -88,7 +96,10 @@
       "icon": "🔐",
       "tagline": "Move wp-login.php, limit failed sign-ins and add app-based two-factor — with three ways back in.",
       "menu_position": 32,
-      "wporg": false
+      "wporg": false,
+      "fits": [
+        "accounts"
+      ]
     },
     {
       "slug": "lynbro-cookie-consent",
@@ -96,7 +107,11 @@
       "icon": "🍪",
       "tagline": "A GDPR and ePrivacy banner with Consent Mode v2, an equally prominent Reject button and 35 languages.",
       "menu_position": 34,
-      "wporg": true
+      "wporg": true,
+      "fits": [
+        "tracking",
+        "danish"
+      ]
     },
     {
       "slug": "lynbro-activity-log",
@@ -112,7 +127,10 @@
       "icon": "🗄️",
       "tagline": "Find where personal data actually sits in your database, then delete it on a schedule — with a dry run before every deletion.",
       "menu_position": 38,
-      "wporg": false
+      "wporg": false,
+      "fits": [
+        "woocommerce"
+      ]
     },
     {
       "slug": "lynbro-accessibility-checker",
@@ -120,7 +138,10 @@
       "icon": "♿",
       "tagline": "Scan every page against WCAG 2.2 AA and fix what can be fixed safely. No overlay, no page limit.",
       "menu_position": 40,
-      "wporg": false
+      "wporg": false,
+      "fits": [
+        "woocommerce"
+      ]
     },
     {
       "slug": "lynbro-seo",
@@ -136,7 +157,11 @@
       "icon": "✉️",
       "tagline": "WordPress email through your own SMTP server — with an email log, resend, a backup connection and failure alerts.",
       "menu_position": 52,
-      "wporg": true
+      "wporg": true,
+      "fits": [
+        "forms",
+        "woocommerce"
+      ]
     },
     {
       "slug": "lynbro-social-feed",
@@ -170,7 +195,11 @@
       "icon": "📍",
       "tagline": "Danish address autocomplete and validation for WooCommerce, WPForms, Gravity, Fluent, Formidable and EDD.",
       "menu_position": 60,
-      "wporg": true
+      "wporg": true,
+      "fits": [
+        "woocommerce+danish",
+        "forms+danish"
+      ]
     },
     {
       "slug": "lynbro-soge-lookup",
@@ -188,7 +217,10 @@
       "tagline": "Danish B2B checkout for WooCommerce: CVR company autofill, CVR/EU-VAT (VIES) validation and an EAN/GLN field.",
       "menu_position": 64,
       "wporg": false,
-      "shell": false
+      "shell": false,
+      "fits": [
+        "woocommerce+danish"
+      ]
     },
     {
       "slug": "dk-shipping",
@@ -197,7 +229,10 @@
       "tagline": "Free pickup point selection for PostNord and GLS Denmark at the WooCommerce checkout, plus clean shipping methods.",
       "menu_position": 66,
       "wporg": false,
-      "shell": false
+      "shell": false,
+      "fits": [
+        "woocommerce+danish"
+      ]
     },
     {
       "slug": "lynbro-api-auth",

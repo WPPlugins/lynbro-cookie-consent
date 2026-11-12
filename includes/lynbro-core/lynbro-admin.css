@@ -32,14 +32,21 @@ body[class*="lynbro"] .button-primary:hover,
 	background: var(--lynbro-green-d);
 	border-color: var(--lynbro-green-d);
 }
+/* Links in the darker green: the brand green on core's #f0f0f1 page background
+   is 4.36:1, under WCAG AA's 4.5 (axe, social-feed screens); #14694a is 5.9:1. */
 body[class*="lynbro"] a,
-.lynbro-wrap a { color: var(--lynbro-green); }
+.lynbro-wrap a { color: var(--lynbro-green-d); }
 body[class*="lynbro"] input:focus,
 body[class*="lynbro"] select:focus,
 body[class*="lynbro"] textarea:focus {
 	border-color: var(--lynbro-green);
 	box-shadow: 0 0 0 1px var(--lynbro-green);
 }
+/* Tabs keep core's dark text: the brand green on core's grey tab background
+   is 3.6:1, below WCAG AA (found by axe on the social-feed screens). The
+   active tab is marked by the green bar instead. */
+body[class*="lynbro"] .nav-tab,
+body[class*="lynbro"] .nav-tab:focus { color: #1d2327; }
 body[class*="lynbro"] .nav-tab-active,
 body[class*="lynbro"] .nav-tab-active:focus {
 	border-bottom-color: var(--lynbro-soft);
@@ -90,4 +97,15 @@ body[class*="lynbro"] .nav-tab-active:focus {
 .lynbro-tools-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
 /* One line of provenance on the suite home: which copy of the shell is live. */
-.lynbro-provenance { font-size: 12px; margin-top: 14px; opacity: .8; }
+.lynbro-provenance { font-size: 12px; margin-top: 14px; }
+
+/* ---- review request and suggestions (Lynbro_Core_Feedback) ---- */
+.lynbro-review .lynbro-prompt-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.lynbro-review .lynbro-prompt-help { margin-left: auto; }
+.lynbro-suggest-wrap { margin-top: 24px; }
+.lynbro-suggest-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.lynbro-suggestion p.lynbro-why { flex: 0 0 auto; font-size: 12.5px; color: var(--lynbro-green-d); }
+@media screen and (max-width: 782px) {
+	.lynbro-review .lynbro-prompt-help { margin-left: 0; flex-basis: 100%; }
+	.lynbro-grid { grid-template-columns: 1fr; }
+}

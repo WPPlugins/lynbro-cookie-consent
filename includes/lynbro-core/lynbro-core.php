@@ -12,6 +12,9 @@
  *   - The suite home ("Our plugins") built from data, not from a hard-coded list.
  *   - The brand stylesheet.
  *   - The Tools (export / reset) panel each plugin can drop into its own screen.
+ *   - Bundled translations of every suite plugin found on admin screens.
+ *   - Lynbro_Core_Feedback: the review request (after real use, on the
+ *     plugin's own screen, once) and "Suggested for this site".
  *
  * @package lynbro-core
  */
@@ -19,7 +22,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'LYNBRO_CORE_VERSION' ) ) {
-	define( 'LYNBRO_CORE_VERSION', '1.0.2' );
+	define( 'LYNBRO_CORE_VERSION', '1.1.2' );
 }
 
 if ( ! function_exists( 'lynbro_core_file_version' ) ) {
@@ -36,6 +39,53 @@ if ( ! function_exists( 'lynbro_core_file_version' ) ) {
 		$mtime = is_readable( $file ) ? (int) filemtime( $file ) : 0;
 		return $mtime ? (string) $mtime : LYNBRO_CORE_VERSION;
 	}
+}
+
+/* -------------------------------------------------------------------------
+ * Bundled translations for every suite plugin.
+ * ---------------------------------------------------------------------- */
+
+if ( ! function_exists( 'lynbro_core_bundled_lang_dir' ) ) {
+	/**
+	 * Let WordPress find a suite plugin's own languages/ folder.
+	 *
+	 * Since 4.6 WordPress loads plugin translations just in time, but only from
+	 * wp-content/languages/plugins/ — where wordpress.org language packs land.
+	 * Most Lynbro plugins are deployed straight to our sites and ship their
+	 * catalogues in languages/ instead, and almost none of them call
+	 * load_plugin_textdomain(), so those catalogues were never read: a Danish
+	 * admin saw English. That includes every string of this shell, which
+	 * speaks in the text domain of whichever plugin won the election.
+	 *
+	 * The filter only answers when WordPress found nothing itself, so a
+	 * language pack from translate.wordpress.org always wins, and only for the
+	 * suite's own text domains (text domain == plugin folder == suite slug).
+	 *
+	 * @param string|false $path   Folder WordPress found, or false.
+	 * @param string       $domain Text domain.
+	 * @param string       $locale Locale.
+	 * @return string|false
+	 */
+	function lynbro_core_bundled_lang_dir( $path, $domain, $locale ) {
+		if ( ! empty( $path ) || ! defined( 'WP_PLUGIN_DIR' ) ) {
+			return $path;
+		}
+		static $suite = null;
+		if ( null === $suite ) {
+			$suite = array();
+			foreach ( lynbro_core_suite_data() as $module ) {
+				if ( ! empty( $module['slug'] ) ) {
+					$suite[ (string) $module['slug'] ] = true;
+				}
+			}
+		}
+		if ( ! isset( $suite[ $domain ] ) ) {
+			return $path;
+		}
+		$dir = rtrim( WP_PLUGIN_DIR, '/\\' ) . '/' . $domain . '/languages/';
+		return is_readable( $dir . $domain . '-' . $locale . '.mo' ) ? $dir : $path;
+	}
+	add_filter( 'lang_dir_for_domain', 'lynbro_core_bundled_lang_dir', 10, 3 );
 }
 
 /* -------------------------------------------------------------------------
@@ -392,6 +442,154 @@ if ( ! function_exists( 'lynbro_core_suite_data' ) ) {
 	}
 }
 
+if ( ! function_exists( 'lynbro_core_suite_strings' ) ) {
+	/**
+	 * Translated names and taglines of the suite cards.
+	 *
+	 * lynbro-suite.json is data, and data cannot be translated: gettext only
+	 * sees string literals in code. So the visible text lives here as
+	 * literals, in the text domain of whichever plugin carries this copy, and
+	 * tests/test-shell.php fails the moment this map and the JSON disagree.
+	 * After editing a name or tagline in the JSON, regenerate this map with
+	 * `python tools/gen_suite_strings.py` in plugins_wp, sync, and run the
+	 * incremental translations.
+	 *
+	 * Called at render time only — never from lynbro_core_suite_data(), which
+	 * also runs inside the translation loader (lang_dir_for_domain) where a
+	 * gettext call would recurse.
+	 *
+	 * @return array<string,array<string,string>> slug => name, tagline.
+	 */
+	function lynbro_core_suite_strings() {
+		return array(
+			// BEGIN generated from lynbro-suite.json by tools/gen_suite_strings.py — do not edit by hand.
+			'lynbro-image-optimizer' => array(
+				'name'    => __( 'Image Optimizer', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Convert to WebP and AVIF, right-size oversized images and lazy-load them — all on your own server.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-ai-studio' => array(
+				'name'    => __( 'AI Studio', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Write and illustrate posts with AI on your own OpenAI key — at cost, with no credits in between.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-analytics' => array(
+				'name'    => __( 'Analytics', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Self-hosted, cookieless analytics with funnels. Visitor data never leaves your database.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-tags' => array(
+				'name'    => __( 'Tags', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'GA4, Tag Manager, Google Ads, Meta Pixel and more without code — each tag waits for consent.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-forms' => array(
+				'name'    => __( 'Forms', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Forms with entries saved for free and no cap, conditional logic checked server-side, and signed webhooks.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-verify' => array(
+				'name'    => __( 'Verify', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Catch mistyped e-mail domains and bad phone numbers, and confirm them with a one-time code by e-mail or SMS.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-cache' => array(
+				'name'    => __( 'Cache', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Reliable purging for an nginx FastCGI cache and a Redis object cache, with every purge verified against the cache itself.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-translate' => array(
+				'name'    => __( 'Translate', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Run your site in several languages, with machine translation on your own OpenAI key — nothing metered, nothing sold by the word.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-shield' => array(
+				'name'    => __( 'Shield', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Security headers, HTTPS with HSTS, a small firewall against injection probes and the hardening switches every site needs.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-antispam-guard' => array(
+				'name'    => __( 'Anti-Spam', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Spam checks that run on your own server. No account, no subscription, every block says why — and a held message is never lost.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-login-guard' => array(
+				'name'    => __( 'Login Guard', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Move wp-login.php, limit failed sign-ins and add app-based two-factor — with three ways back in.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-cookie-consent' => array(
+				'name'    => __( 'Cookie Consent', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'A GDPR and ePrivacy banner with Consent Mode v2, an equally prominent Reject button and 35 languages.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-activity-log' => array(
+				'name'    => __( 'Activity Log', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Who did what, when and from where — written down on your own server, searchable, exportable, and deleted on your schedule.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-data-retention' => array(
+				'name'    => __( 'Data Retention', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Find where personal data actually sits in your database, then delete it on a schedule — with a dry run before every deletion.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-accessibility-checker' => array(
+				'name'    => __( 'Accessibility', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Scan every page against WCAG 2.2 AA and fix what can be fixed safely. No overlay, no page limit.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-seo' => array(
+				'name'    => __( 'SEO', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Lean SEO with free LocalBusiness schema, sitemaps and social cards. Nothing phones home.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-smtp-mailer' => array(
+				'name'    => __( 'SMTP Mailer', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'WordPress email through your own SMTP server — with an email log, resend, a backup connection and failure alerts.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-social-feed' => array(
+				'name'    => __( 'Social Feed', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'An Instagram feed on your site without a Meta token stored in WordPress.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-reviews-cache' => array(
+				'name'    => __( 'Reviews Cache', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Show your Google reviews without putting an API key in WordPress.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-links' => array(
+				'name'    => __( 'Links', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Find broken links and manage redirects on your own server, with the reason for every verdict.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-danadresse' => array(
+				'name'    => __( 'Danadresse Autofill', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Danish address autocomplete and validation for WooCommerce, WPForms, Gravity, Fluent, Formidable and EDD.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-soge-lookup' => array(
+				'name'    => __( 'Soge Lookup', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Look up Danish vehicles (DMR) and companies (CVR) by plate, VIN or CVR number.', 'lynbro-cookie-consent' ),
+			),
+			'dk-accounting' => array(
+				'name'    => __( 'CVR Checkout', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Danish B2B checkout for WooCommerce: CVR company autofill, CVR/EU-VAT (VIES) validation and an EAN/GLN field.', 'lynbro-cookie-consent' ),
+			),
+			'dk-shipping' => array(
+				'name'    => __( 'Danish Shipping', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'Free pickup point selection for PostNord and GLS Denmark at the WooCommerce checkout, plus clean shipping methods.', 'lynbro-cookie-consent' ),
+			),
+			'lynbro-api-auth' => array(
+				'name'    => __( 'API Auth', 'lynbro-cookie-consent' ),
+				'tagline' => __( 'JSON Web Tokens for the REST API that you can actually revoke, with scopes and a journal of refusals.', 'lynbro-cookie-consent' ),
+			),
+			// END generated.
+		);
+	}
+}
+
+if ( ! function_exists( 'lynbro_core_localize_module' ) ) {
+	/**
+	 * A suite card in the admin's language. Plugins the bundled list does not
+	 * know (published on wordpress.org later) keep the directory's own text.
+	 *
+	 * @param array<string,mixed> $module Card data.
+	 * @return array<string,mixed>
+	 */
+	function lynbro_core_localize_module( $module ) {
+		static $strings = null;
+		if ( null === $strings ) {
+			$strings = lynbro_core_suite_strings();
+		}
+		$slug = isset( $module['slug'] ) ? (string) $module['slug'] : '';
+		if ( isset( $strings[ $slug ] ) ) {
+			$module['name']    = $strings[ $slug ]['name'];
+			$module['tagline'] = $strings[ $slug ]['tagline'];
+		}
+		return $module;
+	}
+}
+
 if ( ! function_exists( 'lynbro_core_menu_position' ) ) {
 	/**
 	 * Where a plugin sits in the shared menu, according to the suite data.
@@ -579,12 +777,15 @@ if ( ! function_exists( 'lynbro_core_render_suite_home' ) ) {
 				</div>
 			</div>
 
+			<?php Lynbro_Core_Feedback::render_home_suggestions(); ?>
+
 			<div class="lynbro-section">
 				<h2><?php esc_html_e( 'More from Lynbro', 'lynbro-cookie-consent' ); ?></h2>
 				<p class="desc"><?php esc_html_e( 'The rest of the suite. What is already on this site is marked; nothing installs without you asking for it.', 'lynbro-cookie-consent' ); ?></p>
 				<div class="lynbro-grid">
 					<?php
 					foreach ( $modules as $module ) :
+						$module = lynbro_core_localize_module( $module );
 						$slug   = isset( $module['slug'] ) ? (string) $module['slug'] : '';
 						$name   = isset( $module['name'] ) ? (string) $module['name'] : $slug;
 						$icon   = isset( $module['icon'] ) ? (string) $module['icon'] : '';
@@ -671,6 +872,698 @@ if ( ! function_exists( 'lynbro_core_provenance' ) ) {
 			$count
 		);
 	}
+}
+
+/* -------------------------------------------------------------------------
+ * Review request and suite suggestions.
+ *
+ * Research and the MUST / NOT-DOING list behind every rule below:
+ * plugins_wp/research/lynbro-core-review-and-recommendations.md. The short
+ * version: wordpress.org Guideline 11 allows prompts only "contextually or
+ * only on the plugin's setting page", Guideline 9 forbids pressuring anyone
+ * for a review, and for a suite of two dozen plugins one nag puts the whole
+ * author account at risk. So the shell asks quietly, late, once, and only
+ * where the plugin lives.
+ * ---------------------------------------------------------------------- */
+
+if ( ! class_exists( 'Lynbro_Core_Feedback', false ) ) {
+
+	/**
+	 * The review request and the "Suggested for this site" block.
+	 *
+	 * Decisions are pure static functions taking the clock as an argument, so
+	 * tests/test-shell.php can walk through weeks without waiting for them.
+	 */
+	class Lynbro_Core_Feedback {
+
+		/**
+		 * Site option: slug => array( 'first_seen' => int, 'success' => int ).
+		 * Shared with the listener in lynbro-shell.php; the shape may only grow.
+		 */
+		const USAGE_OPTION = 'lynbro_core_usage';
+
+		/**
+		 * User meta holding this user's answers (per user — one admin's "no"
+		 * says nothing about another admin's opinion).
+		 */
+		const USER_META = 'lynbro_core_prompts';
+
+		/** Days of use before a plugin may ask. */
+		const DELAY_DAYS = 14;
+
+		/** "Maybe later" puts the question off this long. */
+		const SNOOZE_DAYS = 30;
+
+		/** After any Lynbro plugin asked, no other one asks the same user for this long. */
+		const COOLDOWN_DAYS = 30;
+
+		/** The third "Maybe later" is taken as "no". */
+		const MAX_LATER = 2;
+
+		/** Suggestions shown under a plugin's own screen. */
+		const INLINE_LIMIT = 3;
+
+		/** admin-post action for every answer. */
+		const ACTION = 'lynbro_core_prompt';
+
+		/**
+		 * Whether a plugin may ask this user for a review now.
+		 *
+		 * @param array<string,int>   $usage The plugin's row from USAGE_OPTION.
+		 * @param array<string,mixed> $state This user's USER_META array.
+		 * @param string              $slug  Plugin slug.
+		 * @param int                 $now   Unix time.
+		 * @return bool
+		 */
+		public static function review_due( $usage, $state, $slug, $now ) {
+			$usage = is_array( $usage ) ? $usage : array();
+			$state = is_array( $state ) ? $state : array();
+
+			if ( empty( $usage['first_seen'] ) || empty( $usage['success'] ) ) {
+				return false; // No sign yet that the plugin has done anything for this site.
+			}
+			if ( $now - (int) $usage['first_seen'] < self::DELAY_DAYS * DAY_IN_SECONDS ) {
+				return false;
+			}
+			if ( ! empty( $state['cooldown_until'] ) && $now < (int) $state['cooldown_until'] ) {
+				return false;
+			}
+
+			$mine = isset( $state['review'][ $slug ] ) && is_array( $state['review'][ $slug ] ) ? $state['review'][ $slug ] : array();
+			$said = isset( $mine['state'] ) ? (string) $mine['state'] : '';
+			if ( 'never' === $said || 'reviewed' === $said ) {
+				return false;
+			}
+			if ( 'later' === $said && $now < (int) ( $mine['until'] ?? 0 ) ) {
+				return false;
+			}
+
+			return true;
+		}
+
+		/**
+		 * Apply one answer to this user's state.
+		 *
+		 * @param array<string,mixed> $state  This user's USER_META array.
+		 * @param string              $slug   Plugin slug ('' for suite-wide answers).
+		 * @param string              $answer later | never | reviewed | hide_suggestions.
+		 * @param int                 $now    Unix time.
+		 * @return array<string,mixed> New state.
+		 */
+		public static function apply_answer( $state, $slug, $answer, $now ) {
+			$state = is_array( $state ) ? $state : array();
+
+			if ( 'hide_suggestions' === $answer ) {
+				$state['hide_suggestions'] = true;
+				return $state;
+			}
+			if ( ! in_array( $answer, array( 'later', 'never', 'reviewed' ), true ) || '' === $slug ) {
+				return $state;
+			}
+
+			$mine = isset( $state['review'][ $slug ] ) && is_array( $state['review'][ $slug ] ) ? $state['review'][ $slug ] : array();
+
+			if ( 'later' === $answer ) {
+				$mine['later'] = (int) ( $mine['later'] ?? 0 ) + 1;
+				if ( $mine['later'] > self::MAX_LATER ) {
+					$mine['state'] = 'never';
+					unset( $mine['until'] );
+				} else {
+					$mine['state'] = 'later';
+					$mine['until'] = $now + self::SNOOZE_DAYS * DAY_IN_SECONDS;
+				}
+			} else {
+				$mine['state'] = $answer;
+				unset( $mine['until'] );
+			}
+
+			$state['review'][ $slug ] = $mine;
+			// Whatever the answer, the next Lynbro plugin waits its turn.
+			$state['cooldown_until'] = $now + self::COOLDOWN_DAYS * DAY_IN_SECONDS;
+
+			return $state;
+		}
+
+		/**
+		 * Admin-side alias of lynbro_core_note_success().
+		 *
+		 * @param string $slug Plugin slug.
+		 * @return void
+		 */
+		public static function note_success( $slug ) {
+			do_action( 'lynbro_core_success', (string) $slug );
+		}
+
+		/**
+		 * Which suite plugin owns an admin page.
+		 *
+		 * Exact slug or menu_slug first; then the longest plugin slug the page
+		 * slug starts with, because inner screens are named after their plugin
+		 * (lynbro-cache-settings belongs to lynbro-cache).
+		 *
+		 * @param string                          $page    Page slug.
+		 * @param array<int,array<string,mixed>>  $modules Suite data.
+		 * @return string Plugin slug, or '' for a page no suite plugin owns.
+		 */
+		public static function plugin_for_page( $page, $modules ) {
+			$page = (string) $page;
+			if ( '' === $page || Lynbro_Admin_Menu::PARENT === $page ) {
+				return '';
+			}
+			$best = '';
+			foreach ( (array) $modules as $module ) {
+				$slug = isset( $module['slug'] ) ? (string) $module['slug'] : '';
+				if ( '' === $slug ) {
+					continue;
+				}
+				$menu = isset( $module['menu_slug'] ) ? (string) $module['menu_slug'] : '';
+				if ( $page === $slug || ( '' !== $menu && $page === $menu ) ) {
+					return $slug;
+				}
+				foreach ( array_filter( array( $slug, $menu ) ) as $prefix ) {
+					if ( 0 === strpos( $page, $prefix . '-' ) && strlen( $prefix ) > strlen( $best ) ) {
+						$best = $slug;
+					}
+				}
+			}
+			return $best;
+		}
+
+		/**
+		 * What this site uses, as the signal names lynbro-suite.json speaks
+		 * ("fits"). Read from local state only — no request leaves the site.
+		 *
+		 * @param array<int,string> $active_folders Folder names of active plugins.
+		 * @param array<string,mixed> $site         locale, country, comments, registration.
+		 * @return array<string,bool>
+		 */
+		public static function site_signals( $active_folders, $site ) {
+			$active = array_flip( (array) $active_folders );
+			$any    = static function ( $folders ) use ( $active ) {
+				foreach ( $folders as $folder ) {
+					if ( isset( $active[ $folder ] ) ) {
+						return true;
+					}
+				}
+				return false;
+			};
+
+			$woo     = $any( array( 'woocommerce' ) );
+			$locale  = isset( $site['locale'] ) ? (string) $site['locale'] : '';
+			$country = isset( $site['country'] ) ? (string) $site['country'] : '';
+
+			return array(
+				'woocommerce' => $woo,
+				'forms'       => $any( array( 'contact-form-7', 'wpforms-lite', 'wpforms', 'gravityforms', 'fluentform', 'ninja-forms', 'formidable', 'elementor-pro', 'lynbro-forms' ) ),
+				'danish'      => 0 === strpos( $locale, 'da' ) || 0 === strpos( $country, 'DK' ),
+				'comments'    => ! empty( $site['comments'] ),
+				'tracking'    => $any( array( 'google-site-kit', 'duracelltomi-google-tag-manager', 'pixelyoursite', 'ga-google-analytics', 'facebook-for-woocommerce', 'woocommerce-google-analytics-integration', 'lynbro-tags' ) ),
+				'accounts'    => $woo || ! empty( $site['registration'] ),
+			);
+		}
+
+		/**
+		 * Rank the suite for this site.
+		 *
+		 * A plugin qualifies when it is not installed, is not $exclude, and one
+		 * of its "fits" rules holds. A rule is a signal name, or several joined
+		 * with "+" that must all hold. More specific matches (more signals) come
+		 * first, then the suite's own menu order.
+		 *
+		 * @param array<int,array<string,mixed>> $modules   Suite data.
+		 * @param array<string,bool>             $signals   From site_signals().
+		 * @param array<string,string>           $installed Folder => plugin file.
+		 * @param string                         $exclude   Slug never to suggest (the current plugin).
+		 * @param int                            $limit     How many.
+		 * @return array<int,array<string,mixed>> Modules, each with 'because' => signal names.
+		 */
+		public static function rank_suggestions( $modules, $signals, $installed, $exclude, $limit ) {
+			$out = array();
+			foreach ( (array) $modules as $module ) {
+				$slug = isset( $module['slug'] ) ? (string) $module['slug'] : '';
+				if ( '' === $slug || $slug === $exclude || isset( $installed[ $slug ] ) || empty( $module['fits'] ) ) {
+					continue;
+				}
+				$best = array();
+				foreach ( (array) $module['fits'] as $rule ) {
+					$need = array_filter( explode( '+', (string) $rule ) );
+					$hold = ! empty( $need );
+					foreach ( $need as $signal ) {
+						$hold = $hold && ! empty( $signals[ $signal ] );
+					}
+					if ( $hold && count( $need ) > count( $best ) ) {
+						$best = array_values( $need );
+					}
+				}
+				if ( empty( $best ) ) {
+					continue;
+				}
+				$module['because'] = $best;
+				$out[]             = $module;
+			}
+
+			usort(
+				$out,
+				static function ( $a, $b ) {
+					$by_fit = count( $b['because'] ) <=> count( $a['because'] );
+					if ( 0 !== $by_fit ) {
+						return $by_fit;
+					}
+					return (int) ( $a['menu_position'] ?? 500 ) <=> (int) ( $b['menu_position'] ?? 500 );
+				}
+			);
+
+			return array_slice( $out, 0, max( 0, (int) $limit ) );
+		}
+
+		/* ---- WordPress glue ------------------------------------------- */
+
+		/**
+		 * Hook everything up. Called once, below the class.
+		 *
+		 * @return void
+		 */
+		public static function boot() {
+			add_action( 'admin_menu', array( __CLASS__, 'track_first_seen' ), 1001 );
+			add_action( 'current_screen', array( __CLASS__, 'on_screen' ) );
+			add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'handle_answer' ) );
+		}
+
+		/**
+		 * Remember when the shell first saw each plugin. The two-week clock
+		 * starts here — on an existing site that is the day this version
+		 * arrived, which errs on the quiet side.
+		 *
+		 * @return void
+		 */
+		public static function track_first_seen() {
+			$modules = lynbro_core_suite_data();
+			$usage   = get_option( self::USAGE_OPTION, array() );
+			$usage   = is_array( $usage ) ? $usage : array();
+			$changed = false;
+
+			foreach ( Lynbro_Admin_Menu::get_items() as $item ) {
+				$slug = self::plugin_for_page( (string) $item['slug'], $modules );
+				if ( '' === $slug || ! empty( $usage[ $slug ]['first_seen'] ) ) {
+					continue;
+				}
+				$row               = isset( $usage[ $slug ] ) && is_array( $usage[ $slug ] ) ? $usage[ $slug ] : array();
+				$row['first_seen'] = time();
+				$usage[ $slug ]    = $row;
+				$changed           = true;
+			}
+
+			if ( $changed ) {
+				update_option( self::USAGE_OPTION, $usage, true );
+			}
+		}
+
+		/**
+		 * On a Lynbro page: record the generic success signal and queue what
+		 * this screen should show, before and after the plugin's own output.
+		 *
+		 * @param WP_Screen $screen Current screen.
+		 * @return void
+		 */
+		public static function on_screen( $screen ) {
+			$page = isset( $GLOBALS['plugin_page'] ) ? (string) $GLOBALS['plugin_page'] : '';
+			$hook = isset( $screen->id ) ? (string) $screen->id : '';
+			if ( '' === $page || Lynbro_Admin_Menu::hook_suffix( $page ) !== $hook ) {
+				return;
+			}
+
+			$slug = self::plugin_for_page( $page, lynbro_core_suite_data() );
+			if ( '' === $slug ) {
+				return;
+			}
+
+			// Settings saved through the Settings API on the plugin's own screen
+			// is a success every configuration plugin has, without a line of
+			// code in the plugin. Read-only flag core puts on the redirect.
+			if ( isset( $_GET['settings-updated'] ) && 'true' === $_GET['settings-updated'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only flag set by options.php on its redirect.
+				self::note_success( $slug );
+			}
+
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
+
+			$usage = get_option( self::USAGE_OPTION, array() );
+			$usage = is_array( $usage ) && isset( $usage[ $slug ] ) ? $usage[ $slug ] : array();
+			$state = get_user_meta( get_current_user_id(), self::USER_META, true );
+
+			if ( self::review_due( $usage, $state, $slug, time() ) ) {
+				add_action(
+					$hook,
+					static function () use ( $slug ) {
+						Lynbro_Core_Feedback::render_review( $slug );
+					},
+					5
+				);
+			}
+
+			// Suggestions only under the plugin's main screen — the one in the
+			// menu — not on every inner tab.
+			$main = false;
+			foreach ( Lynbro_Admin_Menu::get_items() as $item ) {
+				if ( $item['slug'] === $page && empty( $item['hidden'] ) ) {
+					$main = true;
+				}
+			}
+			if ( $main && empty( $state['hide_suggestions'] ) ) {
+				add_action(
+					$hook,
+					static function () use ( $slug ) {
+						Lynbro_Core_Feedback::render_inline_suggestions( $slug );
+					},
+					20
+				);
+			}
+		}
+
+		/**
+		 * The plugin's display name, from its header when it is installed.
+		 *
+		 * @param string $slug Plugin slug.
+		 * @return string
+		 */
+		public static function plugin_name( $slug ) {
+			$installed = lynbro_core_installed_plugins();
+			if ( isset( $installed[ $slug ] ) ) {
+				$all = get_plugins();
+				if ( ! empty( $all[ $installed[ $slug ] ]['Name'] ) ) {
+					return (string) $all[ $installed[ $slug ] ]['Name'];
+				}
+			}
+			foreach ( lynbro_core_suite_data() as $module ) {
+				if ( ( $module['slug'] ?? '' ) === $slug ) {
+					return 'Lynbro ' . (string) lynbro_core_localize_module( $module )['name'];
+				}
+			}
+			return $slug;
+		}
+
+		/**
+		 * Whether a plugin is listed on wordpress.org: the bundled flag,
+		 * corrected by the daily listing when the suite home has already
+		 * fetched it. Never fetches anything itself.
+		 *
+		 * @param string $slug Plugin slug.
+		 * @return bool
+		 */
+		public static function on_wporg( $slug ) {
+			$live = get_transient( 'lynbro_core_wporg_suite' );
+			if ( is_array( $live ) && ! empty( $live ) ) {
+				return isset( $live[ $slug ] );
+			}
+			foreach ( lynbro_core_suite_data() as $module ) {
+				if ( ( $module['slug'] ?? '' ) === $slug ) {
+					return ! empty( $module['wporg'] );
+				}
+			}
+			return false;
+		}
+
+		/**
+		 * Public feedback page for a plugin that is not on wordpress.org.
+		 *
+		 * @return string
+		 */
+		public static function feedback_url() {
+			return 'https://plugins.lynbro.dk/roadmap';
+		}
+
+		/**
+		 * A nonce'd link that records one answer. Works without JavaScript —
+		 * a click goes through admin-post and comes back — and the script
+		 * only makes it instant.
+		 *
+		 * @param string $slug   Plugin slug.
+		 * @param string $answer Answer.
+		 * @return string
+		 */
+		public static function answer_url( $slug, $answer ) {
+			return wp_nonce_url(
+				add_query_arg(
+					array(
+						'action' => self::ACTION,
+						'plugin' => $slug,
+						'answer' => $answer,
+					),
+					admin_url( 'admin-post.php' )
+				),
+				self::ACTION . '_' . $answer . '_' . $slug
+			);
+		}
+
+		/**
+		 * The review request. One notice, the plugin's own screen, no stars.
+		 *
+		 * @param string $slug Plugin slug.
+		 * @return void
+		 */
+		public static function render_review( $slug ) {
+			$name   = self::plugin_name( $slug );
+			$listed = self::on_wporg( $slug );
+			?>
+			<div class="notice notice-info is-dismissible lynbro-prompt lynbro-review" data-lynbro-later="<?php echo esc_url( self::answer_url( $slug, 'later' ) ); ?>">
+				<p>
+					<strong>
+						<?php
+						/* translators: %s: plugin name. */
+						echo esc_html( sprintf( __( 'Is %s doing its job?', 'lynbro-cookie-consent' ), $name ) );
+						?>
+					</strong>
+					<?php if ( $listed ) : ?>
+						<?php esc_html_e( 'You have used it for a couple of weeks now. If it works for you, a short review on WordPress.org helps other site owners find it — honest ones, critical ones included.', 'lynbro-cookie-consent' ); ?>
+					<?php else : ?>
+						<?php esc_html_e( 'You have used it for a couple of weeks now. If it works for you — or if something is missing — tell us on our public roadmap. That is how we decide what to build next.', 'lynbro-cookie-consent' ); ?>
+					<?php endif; ?>
+				</p>
+				<p class="lynbro-prompt-actions">
+					<?php if ( $listed ) : ?>
+						<a class="button button-primary" data-lynbro-answer="done" href="<?php echo esc_url( self::answer_url( $slug, 'reviewed' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Write a review', 'lynbro-cookie-consent' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'lynbro-cookie-consent' ); ?></span></a>
+					<?php else : ?>
+						<a class="button button-primary" data-lynbro-answer="done" href="<?php echo esc_url( self::answer_url( $slug, 'reviewed' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Share feedback', 'lynbro-cookie-consent' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'lynbro-cookie-consent' ); ?></span></a>
+					<?php endif; ?>
+					<a class="button" data-lynbro-answer="later" href="<?php echo esc_url( self::answer_url( $slug, 'later' ) ); ?>"><?php esc_html_e( 'Maybe later', 'lynbro-cookie-consent' ); ?></a>
+					<a class="button-link" data-lynbro-answer="never" href="<?php echo esc_url( self::answer_url( $slug, 'never' ) ); ?>"><?php esc_html_e( 'Don\'t ask again', 'lynbro-cookie-consent' ); ?></a>
+					<?php if ( $listed ) : ?>
+						<span class="lynbro-prompt-help">
+							<a href="<?php echo esc_url( 'https://wordpress.org/support/plugin/' . $slug . '/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Something not working? Ask for help', 'lynbro-cookie-consent' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'lynbro-cookie-consent' ); ?></span></a>
+						</span>
+					<?php endif; ?>
+				</p>
+			</div>
+			<?php
+		}
+
+		/**
+		 * Suggestions for this site, ready to render.
+		 *
+		 * @param string $exclude Plugin slug to leave out.
+		 * @param int    $limit   How many.
+		 * @return array<int,array<string,mixed>>
+		 */
+		public static function suggestions( $exclude, $limit ) {
+			$installed = lynbro_core_installed_plugins();
+			$active    = array();
+			foreach ( (array) get_option( 'active_plugins', array() ) as $file ) {
+				$active[] = strtok( (string) $file, '/' );
+			}
+			if ( is_multisite() ) {
+				foreach ( array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) as $file ) {
+					$active[] = strtok( (string) $file, '/' );
+				}
+			}
+
+			$signals = self::site_signals(
+				$active,
+				array(
+					'locale'       => get_locale(),
+					'country'      => (string) get_option( 'woocommerce_default_country', '' ),
+					'comments'     => 'open' === get_option( 'default_comment_status' ),
+					'registration' => (bool) get_option( 'users_can_register' ),
+				)
+			);
+
+			$modules = lynbro_core_suite_data();
+			foreach ( $modules as $i => $module ) {
+				$modules[ $i ]          = lynbro_core_localize_module( $module );
+				$modules[ $i ]['wporg'] = self::on_wporg( (string) ( $module['slug'] ?? '' ) );
+			}
+
+			return self::rank_suggestions( $modules, $signals, $installed, (string) $exclude, $limit );
+		}
+
+		/**
+		 * Why a plugin is suggested, in words.
+		 *
+		 * @param array<int,string> $because Signal names.
+		 * @return string
+		 */
+		public static function reason( $because ) {
+			$words = array(
+				'woocommerce' => __( 'WooCommerce is active', 'lynbro-cookie-consent' ),
+				'forms'       => __( 'a form plugin is active', 'lynbro-cookie-consent' ),
+				'danish'      => __( 'the site is set up for Denmark', 'lynbro-cookie-consent' ),
+				'comments'    => __( 'comments are open', 'lynbro-cookie-consent' ),
+				'tracking'    => __( 'tracking tags are active', 'lynbro-cookie-consent' ),
+				'accounts'    => __( 'visitors can create accounts', 'lynbro-cookie-consent' ),
+			);
+			$parts = array();
+			foreach ( (array) $because as $signal ) {
+				if ( isset( $words[ $signal ] ) ) {
+					$parts[] = $words[ $signal ];
+				}
+			}
+			/* translators: %l: list of reasons, e.g. "WooCommerce is active and the site is set up for Denmark". */
+			return wp_sprintf( __( 'Suggested because %l.', 'lynbro-cookie-consent' ), $parts );
+		}
+
+		/**
+		 * One suggestion card. Shared by the inline block and the suite home.
+		 *
+		 * @param array<string,mixed> $module Suggested module, with 'because'.
+		 * @return void
+		 */
+		public static function render_card( $module ) {
+			$slug   = (string) $module['slug'];
+			$listed = ! empty( $module['wporg'] );
+			$icon   = isset( $module['icon'] ) ? (string) $module['icon'] : '';
+			?>
+			<div class="lynbro-card lynbro-suggestion">
+				<div class="head">
+					<?php if ( '' !== $icon ) : ?>
+						<span class="ic" aria-hidden="true"><?php echo esc_html( $icon ); ?></span>
+					<?php endif; ?>
+					<h3><?php echo esc_html( (string) ( $module['name'] ?? $slug ) ); ?></h3>
+				</div>
+				<p><?php echo esc_html( (string) ( $module['tagline'] ?? '' ) ); ?></p>
+				<p class="lynbro-why"><?php echo esc_html( self::reason( $module['because'] ) ); ?></p>
+				<div class="actions">
+					<?php if ( $listed && current_user_can( 'install_plugins' ) ) : ?>
+						<a class="button button-primary" href="<?php echo esc_url( wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=' . rawurlencode( $slug ) ), 'install-plugin_' . $slug ) ); ?>">
+							<?php esc_html_e( 'Install now', 'lynbro-cookie-consent' ); ?><span class="screen-reader-text"> <?php echo esc_html( (string) ( $module['name'] ?? $slug ) ); ?></span>
+						</a>
+					<?php endif; ?>
+					<?php if ( $listed ) : ?>
+						<a class="button" href="<?php echo esc_url( 'https://wordpress.org/plugins/' . $slug . '/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View on WordPress.org', 'lynbro-cookie-consent' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'lynbro-cookie-consent' ); ?></span></a>
+					<?php else : ?>
+						<a class="button" href="<?php echo esc_url( 'https://plugins.lynbro.dk/' . $slug ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more', 'lynbro-cookie-consent' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'lynbro-cookie-consent' ); ?></span></a>
+					<?php endif; ?>
+				</div>
+			</div>
+			<?php
+		}
+
+		/**
+		 * The small block under a plugin's own main screen.
+		 *
+		 * @param string $current Plugin whose screen this is.
+		 * @return void
+		 */
+		public static function render_inline_suggestions( $current ) {
+			$list = self::suggestions( $current, self::INLINE_LIMIT );
+			if ( empty( $list ) ) {
+				return;
+			}
+			?>
+			<div class="wrap lynbro-suggest-wrap">
+				<div class="lynbro-section lynbro-prompt lynbro-suggest">
+					<div class="lynbro-suggest-head">
+						<h2><?php esc_html_e( 'Suggested for this site', 'lynbro-cookie-consent' ); ?></h2>
+						<a class="button-link" data-lynbro-answer="hide" href="<?php echo esc_url( self::answer_url( '', 'hide_suggestions' ) ); ?>"><?php esc_html_e( 'Hide suggestions', 'lynbro-cookie-consent' ); ?></a>
+					</div>
+					<p class="desc"><?php esc_html_e( 'Other Lynbro plugins that fit what this site uses. Nothing is installed unless you click.', 'lynbro-cookie-consent' ); ?>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Lynbro_Admin_Menu::PARENT ) ); ?>"><?php esc_html_e( 'All Lynbro plugins', 'lynbro-cookie-consent' ); ?></a>
+					</p>
+					<div class="lynbro-grid">
+						<?php
+						foreach ( $list as $module ) {
+							self::render_card( $module );
+						}
+						?>
+					</div>
+				</div>
+			</div>
+			<?php
+		}
+
+		/**
+		 * The same suggestions, unlimited and not dismissible, at the top of
+		 * the suite home — the page the user opened to see exactly this.
+		 *
+		 * @return void
+		 */
+		public static function render_home_suggestions() {
+			$list = self::suggestions( '', 6 );
+			if ( empty( $list ) ) {
+				return;
+			}
+			?>
+			<div class="lynbro-section">
+				<h2><?php esc_html_e( 'Suggested for this site', 'lynbro-cookie-consent' ); ?></h2>
+				<p class="desc"><?php esc_html_e( 'Picked from what this site already uses — read on this site, nothing is sent anywhere.', 'lynbro-cookie-consent' ); ?></p>
+				<div class="lynbro-grid">
+					<?php
+					foreach ( $list as $module ) {
+						self::render_card( $module );
+					}
+					?>
+				</div>
+			</div>
+			<?php
+		}
+
+		/**
+		 * admin-post: record an answer, then go back — or, for "Write a
+		 * review", on to the review page.
+		 *
+		 * @return void
+		 */
+		public static function handle_answer() {
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the nonce is checked right below, and it names this exact answer and plugin.
+			$answer = isset( $_GET['answer'] ) ? sanitize_key( wp_unslash( $_GET['answer'] ) ) : '';
+			$slug   = isset( $_GET['plugin'] ) ? sanitize_key( wp_unslash( $_GET['plugin'] ) ) : '';
+			$ajax   = ! empty( $_GET['lynbro_ajax'] );
+			// phpcs:enable
+
+			check_admin_referer( self::ACTION . '_' . $answer . '_' . $slug );
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_die( esc_html__( 'Insufficient permissions.', 'lynbro-cookie-consent' ), 403 );
+			}
+
+			$user  = get_current_user_id();
+			$state = get_user_meta( $user, self::USER_META, true );
+			update_user_meta( $user, self::USER_META, self::apply_answer( $state, $slug, $answer, time() ) );
+
+			if ( $ajax ) {
+				wp_send_json_success();
+			}
+
+			if ( 'reviewed' === $answer ) {
+				$target = self::on_wporg( $slug )
+					? 'https://wordpress.org/support/plugin/' . $slug . '/reviews/#new-post'
+					: self::feedback_url();
+				add_filter(
+					'allowed_redirect_hosts',
+					static function ( $hosts ) {
+						$hosts[] = 'wordpress.org';
+						$hosts[] = 'plugins.lynbro.dk';
+						return $hosts;
+					}
+				);
+				wp_safe_redirect( $target );
+				exit;
+			}
+
+			wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=' . Lynbro_Admin_Menu::PARENT ) );
+			exit;
+		}
+	}
+
+	Lynbro_Core_Feedback::boot();
 }
 
 /* -------------------------------------------------------------------------
