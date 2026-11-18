@@ -244,6 +244,11 @@ function lynbro_cookie_consent_log_rate_ok() {
 function lynbro_cookie_consent_log_rest_record( $request ) {
 	global $wpdb;
 
+	// Another consent plugin is in charge: its records are the ones that count.
+	if ( function_exists( 'lynbro_cookie_consent_active_competitor' ) && '' !== lynbro_cookie_consent_active_competitor() ) {
+		return new WP_REST_Response( null, 204 );
+	}
+
 	$consent_id = sanitize_text_field( (string) $request->get_param( 'consent_id' ) );
 	// Accept only UUID-shaped ids; otherwise generate one server-side.
 	if ( ! preg_match( '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $consent_id ) ) {

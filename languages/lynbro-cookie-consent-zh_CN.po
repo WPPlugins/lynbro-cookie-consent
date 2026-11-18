@@ -1414,3 +1414,93 @@ msgid ""
 "JSON Web Tokens for the REST API that you can actually revoke, with scopes "
 "and a journal of refusals."
 msgstr "REST API 的 JSON Web Token，可撤销，支持权限范围及拒绝日志。"
+
+msgid ""
+"Cookiebot keeps its banner texts in your Cookiebot account, so only its "
+"categories can be brought over. The banner texts here start from Lynbro's "
+"own, translated defaults."
+msgstr ""
+"Cookiebot 将横幅文案保存在您的 Cookiebot 账户中，因此只能导入其分类。此处的横幅文案使用 Lynbro 自带的翻译默认文案。"
+
+msgid ""
+"Borlabs Cookie keeps its settings in its own format, which is not read. Its "
+"categories map to Preferences, Statistics and Marketing; set your texts on "
+"the Languages tab."
+msgstr "Borlabs Cookie 以自己的格式保存设置，本插件不会读取。其分类对应“偏好设置”“统计”和“营销”；请在“语言”标签页设置文案。"
+
+msgid "%s is active, so Lynbro Cookie Consent stays silent."
+msgstr "%s 已启用，因此 Lynbro Cookie Consent 将不会显示。"
+
+msgid ""
+"Visitors see one banner, not two: ours is not shown, blocks no scripts and "
+"keeps no consent records while the other plugin is active."
+msgstr "访客只会看到一个横幅，而不是两个：其他插件启用期间，我们的横幅不会显示、不会阻止脚本，也不会保存同意记录。"
+
+msgid "See what can be brought over"
+msgstr "查看可导入的内容"
+
+msgid "Banner texts in: %s"
+msgstr "横幅文案来源：%s"
+
+msgid "Categories: %s"
+msgstr "分类：%s"
+
+msgid "Policy link: %s"
+msgstr "政策链接：%s"
+
+msgid "Bring over the texts and categories from %s"
+msgstr "从 %s 导入文案和分类"
+
+msgid ""
+"Nothing of the other plugin is changed. After bringing them over, check the "
+"result here, then deactivate the other plugin: our banner takes over from "
+"that moment."
+msgstr "不会更改其他插件的任何内容。导入后，请在此处检查结果，然后停用其他插件：从那一刻起，我们的横幅将接管。"
+
+msgid "Booking"
+msgstr "预约"
+
+msgid ""
+"Appointment booking for one business on your own server: services, staff, "
+"schedules, reminders and a one-click move from Amelia."
+msgstr "在您自己的服务器上为单个企业提供预约服务：管理服务项目、员工、日程和提醒，并可一键从 Amelia 迁移。"
+
+msgid "Contact Buttons"
+msgstr "联系按钮"
+
+msgid ""
+"WhatsApp, Messenger, phone and live chat in one fast button — chat scripts "
+"load only when a visitor asks."
+msgstr "通过一个轻巧快速的按钮提供 WhatsApp、Messenger、电话和在线聊天——只有访客主动点击时才会加载聊天脚本。"
+
+msgid "Site Check"
+msgstr "网站检查"
+
+msgid ""
+"A free website check for your visitors: HTTPS, headers, cookies before "
+"consent, accessibility, SPF/DKIM/DMARC — report on screen."
+msgstr "为访客免费检查网站：HTTPS、响应头、同意前的 Cookie、无障碍访问、SPF/DKIM/DMARC——报告直接显示在屏幕上。"
+
+msgid "Newsletter"
+msgstr "新闻邮件"
+
+msgid ""
+"Self-hosted newsletters with safe sending: consent records, a test after the"
+" last edit and approval by typing the exact recipient count."
+msgstr "自托管新闻邮件，安全发送：保存同意记录、最后一次编辑后进行测试，并通过输入准确的收件人数进行审批。"
+
+msgid "Emoji images from WordPress.org"
+msgstr "来自 WordPress.org 的表情符号图片"
+
+msgid ""
+"Do not load emoji images from WordPress.org; visitors see emoji in their own"
+" device font."
+msgstr "不要从 WordPress.org 加载表情符号图片；访客将使用自己设备上的字体显示表情符号。"
+
+msgid ""
+"WordPress swaps emoji for images hosted on WordPress.org in browsers without"
+" an emoji font, which sends the visitor's IP address to WordPress.org before"
+" any consent. On by default; the admin and the editor are not affected."
+msgstr ""
+"对于没有表情符号字体的浏览器，WordPress 会将表情符号替换为来自 WordPress.org 的图片，这会在访客作出任何同意之前将其 IP "
+"地址发送给 WordPress.org。默认启用；此设置不影响管理员和编辑者。"

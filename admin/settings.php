@@ -288,7 +288,7 @@ function lynbro_cookie_consent_render_settings_page() {
 		</h2>
 
 		<?php /* Live preview — updated instantly by admin.js as fields change. */ ?>
-		<div id="lynbro-cc-preview" class="lynbro-cc-preview" aria-hidden="true">
+		<div id="lynbro-cc-preview" class="lynbro-cc-preview">
 			<div class="lynbro-cc-preview__bar">
 				<p class="lynbro-cc-preview__hint"><?php echo esc_html__( 'Live preview (updates as you change Design and General settings):', 'lynbro-cookie-consent' ); ?></p>
 				<?php /* Device width switcher (Desktop / Tablet / Mobile). */ ?>
@@ -307,16 +307,16 @@ function lynbro_cookie_consent_render_settings_page() {
 					</button>
 				</div>
 			</div>
-			<div class="lynbro-cc-preview__viewport">
+			<div class="lynbro-cc-preview__viewport" aria-hidden="true" inert>
 				<div class="lynbro-cc-preview__stage" data-lynbro-cc-position="bottom-bar">
 					<div class="lynbro-cc-preview__overlay" aria-hidden="true"></div>
 					<div class="lynbro-cc-preview__banner">
 						<h3 class="lynbro-cc-preview__title"></h3>
 						<p class="lynbro-cc-preview__desc"></p>
 						<div class="lynbro-cc-preview__actions">
-							<button type="button" class="lynbro-cc-preview__btn lynbro-cc-preview__btn--reject"></button>
-							<button type="button" class="lynbro-cc-preview__btn lynbro-cc-preview__btn--prefs"></button>
-							<button type="button" class="lynbro-cc-preview__btn lynbro-cc-preview__btn--accept"></button>
+							<button type="button" tabindex="-1" class="lynbro-cc-preview__btn lynbro-cc-preview__btn--reject"></button>
+							<button type="button" tabindex="-1" class="lynbro-cc-preview__btn lynbro-cc-preview__btn--prefs"></button>
+							<button type="button" tabindex="-1" class="lynbro-cc-preview__btn lynbro-cc-preview__btn--accept"></button>
 						</div>
 					</div>
 					<span id="lynbro-cc-float-preview" class="lynbro-cc-float-preview" aria-hidden="true">
@@ -760,6 +760,16 @@ function lynbro_cookie_consent_render_settings_page() {
 						</td>
 					</tr>
 					<tr>
+						<th scope="row"><?php echo esc_html__( 'Emoji images from WordPress.org', 'lynbro-cookie-consent' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="<?php echo esc_attr( $opt ); ?>[local_emoji]" value="1" <?php checked( ! empty( $options['local_emoji'] ) ); ?> />
+								<?php echo esc_html__( 'Do not load emoji images from WordPress.org; visitors see emoji in their own device font.', 'lynbro-cookie-consent' ); ?>
+							</label>
+							<p class="description"><?php echo esc_html__( 'WordPress swaps emoji for images hosted on WordPress.org in browsers without an emoji font, which sends the visitor\'s IP address to WordPress.org before any consent. On by default; the admin and the editor are not affected.', 'lynbro-cookie-consent' ); ?></p>
+						</td>
+					</tr>
+					<tr>
 						<th scope="row"><?php echo esc_html__( 'Embed placeholders', 'lynbro-cookie-consent' ); ?></th>
 						<td>
 							<label>
@@ -949,6 +959,10 @@ function lynbro_cookie_consent_render_status_block( $options ) {
 	);
 	$mode    = isset( $options['consent_mode'] ) ? $options['consent_mode'] : 'geo';
 	$has_url = ! empty( $options['policy_url'] );
+	// Another consent plugin is active: the notice above says so; "your banner is live" would be untrue.
+	if ( function_exists( 'lynbro_cookie_consent_active_competitor' ) && '' !== lynbro_cookie_consent_active_competitor() ) {
+		return;
+	}
 	?>
 	<div class="lynbro-cc-status">
 		<p class="lynbro-cc-status__headline">

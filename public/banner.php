@@ -93,6 +93,9 @@ function lynbro_cookie_consent_frontend_config() {
 		'wpcaMap'         => function_exists( 'lynbro_cookie_consent_wpca_category_map' ) ? lynbro_cookie_consent_wpca_category_map() : array(),
 		// Page language (cache-safe: tied to the URL via get_locale / multilingual plugins).
 		'lang'            => function_exists( 'lynbro_cookie_consent_current_locale' ) ? lynbro_cookie_consent_current_locale() : ( function_exists( 'determine_locale' ) ? determine_locale() : get_locale() ),
+		// The page language comes from a multilingual plugin (URL): it wins over the
+		// browser and a remembered banner choice (multilingual standard, 2026-11-11).
+		'langFromUrl'     => function_exists( 'lynbro_cookie_consent_page_locale' ) && '' !== lynbro_cookie_consent_page_locale(),
 		// Browser language auto-detection (client-side only — cache-safe).
 		'autoDetectLang'  => ! empty( $options['lang_auto_detect'] ),
 		// In-banner manual language switcher.

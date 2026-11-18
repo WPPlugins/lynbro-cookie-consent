@@ -4,7 +4,7 @@ Tags: cookie consent, cookie banner, cookie notice, gdpr, consent mode
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.14
+Stable tag: 0.4.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -216,7 +216,9 @@ Autoptimize and Cloudflare Rocket Loader.
 
 == External Services ==
 
-By default this plugin runs locally. The banner, script blocking, automatic
+By default this plugin runs locally, and it also stops WordPress itself from
+loading emoji images from WordPress.org (s.w.org) on the front end (setting
+"Emoji images from WordPress.org", on by default). The banner, script blocking, automatic
 tracker detection, embed placeholders, Google Consent Mode v2 signalling,
 geo-aware consent mode, Global Privacy Control handling, the local consent log
 and the local statistics all work on your own server and in the visitor's
@@ -275,6 +277,19 @@ screen makes.
   [Privacy Policy](https://wordpress.org/about/privacy/)
 
 == Changelog ==
+
+= 0.4.17 =
+* No emoji images from WordPress.org: WordPress swaps emoji for images from s.w.org in browsers without an emoji font, sending the visitor's IP address to WordPress.org before any consent. A new setting (Blocking tab, on by default) leaves emoji to the visitor's own font and drops any s.w.org resource hint. Admin, editor, feeds and e-mails are untouched. Filter `lynbro_cookie_consent_local_emoji`.
+
+= 0.4.16 =
+* Never two banners: when Complianz, CookieYes, Cookiebot or Borlabs Cookie is active, this plugin stays silent on the front end — no banner, no script blocking, no Consent Mode defaults, no consent records, not registered with WP Consent API. Its settings screen names the active plugin and offers to bring over its banner texts (every language CookieYes has), categories and policy link; the dashboard and Plugins screen point there. Deactivate the other plugin and our banner takes over.
+* The banner announces its height through the Lynbro bottom-inset contract (rank 30), so the floating chat button and other bottom bars sit above it instead of on top of it — on show, when the preferences open, on resize, and 0 once it is closed.
+
+= 0.4.15 =
+* On a multilingual site (Polylang, WPML, TranslatePress, Lynbro Translate) the banner now speaks the page's language. Before, an English browser or an earlier choice in the banner's language menu won, so a Ukrainian page could show an English banner. Single-language sites keep the old order: remembered choice, then the browser, then the site language.
+* WPML: the banner used the site's default language instead of the current page's.
+* Preferences view at tablet width: with long button labels (Ukrainian, German) the last button ran off the screen; the buttons now wrap.
+* Settings screen: the device switch above the live preview is reachable by screen readers again (only the preview itself is hidden from them), and the grey language codes meet WCAG AA contrast.
 
 = 0.4.14 =
 * Readme: External Services now names the one WordPress.org request the shared "Our plugins" screen makes — what is sent, when, and the WordPress.org terms and privacy policy.

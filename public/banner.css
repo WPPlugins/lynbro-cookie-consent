@@ -273,6 +273,9 @@ body.lynbro-cc-modal-open {
 	flex-wrap: wrap;
 	gap: 10px;
 	flex: 0 0 auto;
+	/* Without a cap the row is as wide as all buttons side by side: long labels
+	   (Ukrainian preferences view at 768 px) pushed the last one off-screen. */
+	max-width: 100%;
 	align-items: center;
 }
 

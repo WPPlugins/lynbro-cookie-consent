@@ -1452,3 +1452,100 @@ msgid ""
 "JSON Web Tokens for the REST API that you can actually revoke, with scopes "
 "and a journal of refusals."
 msgstr "実際に取り消し可能なREST API用JSON Webトークン、スコープと拒否履歴付き。"
+
+msgid ""
+"Cookiebot keeps its banner texts in your Cookiebot account, so only its "
+"categories can be brought over. The banner texts here start from Lynbro's "
+"own, translated defaults."
+msgstr ""
+"Cookiebotはバナーの文言をCookiebotアカウントに保存するため、引き継げるのはカテゴリーのみです。ここで使用するバナーの文言は、Lynbro独自の翻訳済み初期設定をもとにしています。"
+
+msgid ""
+"Borlabs Cookie keeps its settings in its own format, which is not read. Its "
+"categories map to Preferences, Statistics and Marketing; set your texts on "
+"the Languages tab."
+msgstr ""
+"Borlabs "
+"Cookieは独自の形式で設定を保存しており、読み込むことはできません。カテゴリーは「設定」「統計」「マーケティング」に対応します。文言は「言語」タブで設定してください。"
+
+msgid "%s is active, so Lynbro Cookie Consent stays silent."
+msgstr "%s が有効なため、Lynbro Cookie Consentは動作しません。"
+
+msgid ""
+"Visitors see one banner, not two: ours is not shown, blocks no scripts and "
+"keeps no consent records while the other plugin is active."
+msgstr ""
+"訪問者に表示されるバナーは1つだけです。もう一方のプラグインが有効な間、当プラグインのバナーは表示されず、スクリプトのブロックや同意記録の保存も行いません。"
+
+msgid "See what can be brought over"
+msgstr "引き継げる内容を確認"
+
+msgid "Banner texts in: %s"
+msgstr "バナーの文言：%s"
+
+msgid "Categories: %s"
+msgstr "カテゴリー：%s"
+
+msgid "Policy link: %s"
+msgstr "ポリシーへのリンク：%s"
+
+msgid "Bring over the texts and categories from %s"
+msgstr "%s から文言とカテゴリーを引き継ぐ"
+
+msgid ""
+"Nothing of the other plugin is changed. After bringing them over, check the "
+"result here, then deactivate the other plugin: our banner takes over from "
+"that moment."
+msgstr ""
+"もう一方のプラグインの設定は変更されません。引き継ぎ後、ここで結果を確認してから、もう一方のプラグインを無効化してください。その時点で当プラグインのバナーが表示されます。"
+
+msgid "Booking"
+msgstr "予約"
+
+msgid ""
+"Appointment booking for one business on your own server: services, staff, "
+"schedules, reminders and a one-click move from Amelia."
+msgstr ""
+"自社サーバーで運用できる、1事業者向けの予約管理。サービス、スタッフ、スケジュール、リマインダーに対応し、Ameliaからワンクリックで移行できます。"
+
+msgid "Contact Buttons"
+msgstr "お問い合わせボタン"
+
+msgid ""
+"WhatsApp, Messenger, phone and live chat in one fast button — chat scripts "
+"load only when a visitor asks."
+msgstr ""
+"WhatsApp、Messenger、電話、ライブチャットを1つの軽量なボタンにまとめます。チャット用スクリプトは訪問者がリクエストしたときのみ読み込まれます。"
+
+msgid "Site Check"
+msgstr "サイトチェック"
+
+msgid ""
+"A free website check for your visitors: HTTPS, headers, cookies before "
+"consent, accessibility, SPF/DKIM/DMARC — report on screen."
+msgstr ""
+"訪問者向けの無料サイトチェック。HTTPS、ヘッダー、同意前のCookie、アクセシビリティ、SPF/DKIM/DMARCを確認し、画面上にレポートを表示します。"
+
+msgid "Newsletter"
+msgstr "ニュースレター"
+
+msgid ""
+"Self-hosted newsletters with safe sending: consent records, a test after the"
+" last edit and approval by typing the exact recipient count."
+msgstr "安全に配信できるセルフホスト型ニュースレター。同意記録、最後の編集後のテスト、正確な宛先数を入力して行う配信承認に対応します。"
+
+msgid "Emoji images from WordPress.org"
+msgstr "WordPress.org の絵文字画像"
+
+msgid ""
+"Do not load emoji images from WordPress.org; visitors see emoji in their own"
+" device font."
+msgstr "WordPress.orgから絵文字画像を読み込まない（訪問者には各自のデバイスのフォントで絵文字が表示されます）。"
+
+msgid ""
+"WordPress swaps emoji for images hosted on WordPress.org in browsers without"
+" an emoji font, which sends the visitor's IP address to WordPress.org before"
+" any consent. On by default; the admin and the editor are not affected."
+msgstr ""
+"絵文字フォントがないブラウザーでは、WordPress は絵文字を WordPress.org の画像に置き換えます。そのため、同意を得る前に訪問者の "
+"IP アドレスが WordPress.org に送信されます。デフォルトで有効です。管理者とエディターには影響しません。"

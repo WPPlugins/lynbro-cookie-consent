@@ -190,34 +190,41 @@ function lynbro_cookie_consent_offered_locales() {
 }
 
 /**
+ * The page's language when a multilingual plugin decides it from the URL.
+ *
+ * One small wrapper so the switch to lynbro_core_current_language() (multilingual
+ * standard §4, not in lynbro-core yet) is a single line. Empty on a site with one
+ * language: there the banner may follow the browser.
+ *
+ * @return string Locale code, or '' when no multilingual plugin is active.
+ */
+function lynbro_cookie_consent_page_locale() {
+	$locale = '';
+	if ( function_exists( 'lynbro_core_current_language' ) ) {
+		$locale = (string) lynbro_core_current_language();
+	} elseif ( function_exists( 'lynbro_translate_current_language' ) ) {
+		// lynbro-translate switches the request locale itself.
+		$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+	} elseif ( function_exists( 'pll_current_language' ) ) {
+		$locale = (string) pll_current_language( 'locale' );
+	} elseif ( defined( 'ICL_LANGUAGE_CODE' ) ) {
+		$code = (string) apply_filters( 'wpml_current_language', null ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own public filter; the name is defined by WPML, not by this plugin.
+		$all  = (array) apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own public filter; the name is defined by WPML, not by this plugin.
+		$locale = isset( $all[ $code ]['default_locale'] ) ? (string) $all[ $code ]['default_locale'] : $code;
+	} elseif ( function_exists( 'trp_get_current_language' ) ) {
+		$locale = (string) trp_get_current_language();
+	}
+	return lynbro_cookie_consent_sanitize_locale( $locale );
+}
+
+/**
  * Resolve the initial banner locale (cache-safe cascade).
  *
  * @return string A locale code (always valid).
  */
 function lynbro_cookie_consent_current_locale() {
-	$locale = '';
-
 	// 1. Active multilingual plugin's current page language.
-	if ( function_exists( 'pll_current_language' ) ) {
-		$pll = pll_current_language( 'locale' );
-		if ( $pll ) {
-			$locale = (string) $pll;
-		}
-	}
-	if ( '' === $locale && defined( 'ICL_LANGUAGE_CODE' ) ) {
-		$wpml = apply_filters( 'wpml_current_language', null ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own public filter; the name is defined by WPML, not by this plugin.
-		if ( $wpml ) {
-			// WPML returns a language code; map to a locale via its API when possible.
-			$wpml_locale = apply_filters( 'wpml_default_language', null ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own public filter; the name is defined by WPML, not by this plugin.
-			$locale      = (string) ( $wpml_locale ? $wpml_locale : $wpml );
-		}
-	}
-	if ( '' === $locale && function_exists( 'trp_get_current_language' ) ) {
-		$trp = trp_get_current_language();
-		if ( $trp ) {
-			$locale = (string) $trp;
-		}
-	}
+	$locale = lynbro_cookie_consent_page_locale();
 
 	// 2. Site locale.
 	if ( '' === $locale ) {

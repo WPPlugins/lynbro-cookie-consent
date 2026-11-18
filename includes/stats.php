@@ -193,6 +193,9 @@ function lynbro_cookie_consent_stats_rate_ok() {
  * @return WP_REST_Response
  */
 function lynbro_cookie_consent_stats_rest_record( $request ) {
+	if ( function_exists( 'lynbro_cookie_consent_active_competitor' ) && '' !== lynbro_cookie_consent_active_competitor() ) {
+		return new WP_REST_Response( null, 204 ); // Our banner is not shown; nothing to count.
+	}
 	// Over the per-IP limit: drop the beacon quietly. A 429 here would show up as a red
 	// error in the visitor's console (an office behind one IP, a monitoring tool) for a
 	// count nobody is waiting on.
