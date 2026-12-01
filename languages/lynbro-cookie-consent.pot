@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Lynbro Cookie Consent 0.5.0\n"
+"Project-Id-Version: Lynbro Cookie Consent 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lynbro-cookie-consent\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T06:29:57+00:00\n"
+"POT-Creation-Date: 2026-12-01T07:35:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lynbro-cookie-consent\n"
@@ -199,7 +199,7 @@ msgid "Already downloaded on demand:"
 msgstr ""
 
 #: admin/languages-tab.php:212
-#: admin/settings.php:1067
+#: admin/settings.php:1119
 msgid "Language"
 msgstr ""
 
@@ -213,6 +213,207 @@ msgstr ""
 msgid "Request this language"
 msgstr ""
 
+#: admin/network-page.php:20
+#: admin/network-page.php:282
+#: admin/settings.php:251
+#: admin/settings.php:1118
+msgid "Categories"
+msgstr ""
+
+#: admin/network-page.php:20
+msgid "The ones set on the site"
+msgstr ""
+
+#: admin/network-page.php:20
+#: admin/settings.php:757
+msgid "Only what the site really uses (no banner when nothing needs consent)"
+msgstr ""
+
+#: admin/network-page.php:21
+#: admin/settings.php:769
+msgid "Texts"
+msgstr ""
+
+#: admin/network-page.php:21
+msgid "Plugin default or the site's own"
+msgstr ""
+
+#: admin/network-page.php:21
+#: admin/settings.php:773
+msgid "Short texts that name only what the site uses"
+msgstr ""
+
+#: admin/network-page.php:22
+#: admin/settings.php:344
+msgid "Consent mode"
+msgstr ""
+
+#: admin/network-page.php:23
+#: admin/settings.php:455
+#: admin/settings.php:639
+msgid "Position"
+msgstr ""
+
+#: admin/network-page.php:23
+#: admin/settings.php:460
+msgid "Bottom bar"
+msgstr ""
+
+#: admin/network-page.php:23
+msgid "Box in a corner"
+msgstr ""
+
+#: admin/network-page.php:23
+msgid "Centered dialog"
+msgstr ""
+
+#: admin/network-page.php:23
+#: admin/settings.php:461
+msgid "Top bar"
+msgstr ""
+
+#: admin/network-page.php:24
+msgid "Colour scheme"
+msgstr ""
+
+#: admin/network-page.php:24
+msgid "Like the site (theme colours)"
+msgstr ""
+
+#: admin/network-page.php:24
+#: admin/settings.php:497
+msgid "Light"
+msgstr ""
+
+#: admin/network-page.php:24
+#: admin/settings.php:498
+msgid "Dark"
+msgstr ""
+
+#: admin/network-page.php:24
+msgid "Light or dark, as the visitor's device"
+msgstr ""
+
+#: admin/network-page.php:25
+#: admin/settings.php:538
+msgid "Font"
+msgstr ""
+
+#: admin/network-page.php:25
+#: admin/settings.php:541
+msgid "As the page"
+msgstr ""
+
+#: admin/network-page.php:25
+#: admin/network-page.php:26
+#: admin/settings.php:541
+msgid "Theme body font"
+msgstr ""
+
+#: admin/network-page.php:25
+#: admin/network-page.php:26
+#: admin/settings.php:541
+msgid "Theme heading font"
+msgstr ""
+
+#: admin/network-page.php:25
+#: admin/network-page.php:26
+#: admin/settings.php:541
+msgid "System font"
+msgstr ""
+
+#: admin/network-page.php:26
+msgid "Title font"
+msgstr ""
+
+#: admin/network-page.php:26
+msgid "As the text"
+msgstr ""
+
+#: admin/network-page.php:27
+msgid "Edge"
+msgstr ""
+
+#: admin/network-page.php:27
+msgid "Shadow"
+msgstr ""
+
+#: admin/network-page.php:27
+msgid "Line in the button colour"
+msgstr ""
+
+#: admin/network-page.php:27
+msgid "None"
+msgstr ""
+
+#: admin/network-page.php:28
+msgid "Line width (px)"
+msgstr ""
+
+#: admin/network-page.php:29
+msgid "Background"
+msgstr ""
+
+#: admin/network-page.php:30
+msgid "Text"
+msgstr ""
+
+#: admin/network-page.php:31
+msgid "Allow button"
+msgstr ""
+
+#: admin/network-page.php:32
+msgid "Decline button (keep it like Allow)"
+msgstr ""
+
+#: admin/network-page.php:33
+#: admin/settings.php:583
+#: admin/settings.php:608
+msgid "Button text"
+msgstr ""
+
+#: admin/network-page.php:34
+msgid "Background (dark)"
+msgstr ""
+
+#: admin/network-page.php:35
+msgid "Text (dark)"
+msgstr ""
+
+#: admin/network-page.php:36
+msgid "Allow button (dark)"
+msgstr ""
+
+#: admin/network-page.php:37
+msgid "Decline button (dark)"
+msgstr ""
+
+#: admin/network-page.php:38
+msgid "Button text (dark)"
+msgstr ""
+
+#: admin/network-page.php:39
+msgid "Banner corner radius (px, 0 = default)"
+msgstr ""
+
+#: admin/network-page.php:40
+msgid "Button corner radius (px, -1 = as the banner/theme)"
+msgstr ""
+
+#: admin/network-page.php:41
+msgid "Box/dialog width (px, 0 = default)"
+msgstr ""
+
+#: admin/network-page.php:42
+msgid "Compact on phones (about a fifth of the screen)"
+msgstr ""
+
+#: admin/network-page.php:43
+msgid "Floating cookie button"
+msgstr ""
+
+#: admin/network-page.php:55
+#: admin/network-page.php:56
 #: admin/settings.php:59
 #: admin/settings.php:60
 #: admin/settings.php:263
@@ -220,23 +421,144 @@ msgstr ""
 msgid "Cookie Consent"
 msgstr ""
 
+#: admin/network-page.php:93
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: admin/network-page.php:185
+#: admin/network-page.php:282
+msgid "Set for this site"
+msgstr ""
+
+#: admin/network-page.php:222
+msgid "Cookie Consent — network"
+msgstr ""
+
+#. translators: %d: number of sites
+#: admin/network-page.php:225
+#, php-format
+msgid "Saved. %d site changed."
+msgid_plural "Saved. %d sites changed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/network-page.php:227
+msgid "Every site was checked again."
+msgstr ""
+
+#: admin/network-page.php:230
+msgid "Defaults for every site"
+msgstr ""
+
+#: admin/network-page.php:230
+msgid "Sites"
+msgstr ""
+
+#: admin/network-page.php:254
+msgid "Every site uses these values unless it has its own. Saving shows what changes on each site first."
+msgstr ""
+
+#: admin/network-page.php:263
+msgid "Also make every site use these values (drops what sites set for them on their own screen)"
+msgstr ""
+
+#: admin/network-page.php:264
+#: admin/network-page.php:327
+msgid "Show what changes"
+msgstr ""
+
+#: admin/network-page.php:279
+msgid "Check every site again (chat, video and maps, tags)"
+msgstr ""
+
+#: admin/network-page.php:282
+#: admin/network-page.php:347
+msgid "Site"
+msgstr ""
+
+#: admin/network-page.php:282
+msgid "Banner"
+msgstr ""
+
+#: admin/network-page.php:282
+msgid "Found"
+msgstr ""
+
+#: admin/network-page.php:297
+msgid "yes"
+msgstr ""
+
+#: admin/network-page.php:297
+msgid "no"
+msgstr ""
+
+#: admin/network-page.php:301
+msgid "Edit"
+msgstr ""
+
+#. translators: %s: site address
+#: admin/network-page.php:317
+#, php-format
+msgid "Set for %s"
+msgstr ""
+
+#: admin/network-page.php:318
+msgid "Tick what this site sets itself; the rest follows the network."
+msgstr ""
+
+#: admin/network-page.php:339
+msgid "Nothing to apply."
+msgstr ""
+
+#: admin/network-page.php:343
+msgid "No site would change."
+msgstr ""
+
+#. translators: %d: number of sites
+#: admin/network-page.php:346
+#, php-format
+msgid "%d site changes:"
+msgid_plural "%d sites change:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/network-page.php:347
+msgid "Setting"
+msgstr ""
+
+#: admin/network-page.php:347
+msgid "Before"
+msgstr ""
+
+#: admin/network-page.php:347
+msgid "After"
+msgstr ""
+
+#: admin/network-page.php:360
+msgid "Apply"
+msgstr ""
+
+#: admin/network-page.php:361
+msgid "Cancel"
+msgstr ""
+
 #: admin/settings.php:104
 #: admin/statistics-tab.php:119
 #: includes/languages.php:290
-#: public/banner.php:651
+#: public/banner.php:702
 msgid "Accept all"
 msgstr ""
 
 #: admin/settings.php:105
 #: admin/statistics-tab.php:120
 #: includes/languages.php:294
-#: public/banner.php:642
+#: public/banner.php:693
 msgid "Reject all"
 msgstr ""
 
 #: admin/settings.php:106
 #: includes/languages.php:298
-#: public/banner.php:645
+#: public/banner.php:696
 msgid "Manage preferences"
 msgstr ""
 
@@ -329,11 +651,6 @@ msgstr ""
 msgid "Design"
 msgstr ""
 
-#: admin/settings.php:251
-#: admin/settings.php:1066
-msgid "Categories"
-msgstr ""
-
 #: admin/settings.php:252
 msgid "Blocking & Embeds"
 msgstr ""
@@ -349,6 +666,7 @@ msgstr ""
 #: admin/settings.php:255
 #: admin/settings.php:411
 #: includes/options.php:72
+#: includes/presets.php:213
 msgid "Statistics"
 msgstr ""
 
@@ -404,10 +722,6 @@ msgstr ""
 msgid "Accessibility"
 msgstr ""
 
-#: admin/settings.php:344
-msgid "Consent mode"
-msgstr ""
-
 #: admin/settings.php:349
 msgid "Auto by region (EU opt-in, US opt-out, rest by choice)"
 msgstr ""
@@ -421,7 +735,7 @@ msgid "Opt-out everywhere (CCPA style)"
 msgstr ""
 
 #: admin/settings.php:352
-#: admin/settings.php:994
+#: admin/settings.php:1046
 msgid "Notice only"
 msgstr ""
 
@@ -452,7 +766,7 @@ msgid "Basic HTML allowed: links, bold, italic, line breaks. Leave empty for the
 msgstr ""
 
 #: admin/settings.php:391
-#: admin/settings.php:1065
+#: admin/settings.php:1117
 msgid "Policy version"
 msgstr ""
 
@@ -492,19 +806,6 @@ msgstr ""
 msgid "One-click starting points. Applying a preset fills the Design fields below and updates the live preview — review it, then Save Changes to keep it."
 msgstr ""
 
-#: admin/settings.php:455
-#: admin/settings.php:612
-msgid "Position"
-msgstr ""
-
-#: admin/settings.php:460
-msgid "Bottom bar"
-msgstr ""
-
-#: admin/settings.php:461
-msgid "Top bar"
-msgstr ""
-
 #: admin/settings.php:462
 msgid "Floating box (corner)"
 msgstr ""
@@ -518,22 +819,22 @@ msgid "Box corner"
 msgstr ""
 
 #: admin/settings.php:478
-#: admin/settings.php:617
+#: admin/settings.php:644
 msgid "Bottom right"
 msgstr ""
 
 #: admin/settings.php:479
-#: admin/settings.php:618
+#: admin/settings.php:645
 msgid "Bottom left"
 msgstr ""
 
 #: admin/settings.php:480
-#: admin/settings.php:619
+#: admin/settings.php:646
 msgid "Top right"
 msgstr ""
 
 #: admin/settings.php:481
-#: admin/settings.php:620
+#: admin/settings.php:647
 msgid "Top left"
 msgstr ""
 
@@ -543,14 +844,6 @@ msgstr ""
 
 #: admin/settings.php:492
 msgid "Theme"
-msgstr ""
-
-#: admin/settings.php:497
-msgid "Light"
-msgstr ""
-
-#: admin/settings.php:498
-msgid "Dark"
 msgstr ""
 
 #: admin/settings.php:499
@@ -582,401 +875,432 @@ msgid "Rounding of the banner, box and modal corners. Set 0 to use the default."
 msgstr ""
 
 #: admin/settings.php:529
-msgid "Edge offset (px)"
+msgid "Button corner radius (px)"
 msgstr ""
 
 #: admin/settings.php:534
-msgid "Gap from the screen edges for the floating box layout."
-msgstr ""
-
-#: admin/settings.php:538
-msgid "Stacking (z-index base)"
-msgstr ""
-
-#: admin/settings.php:543
-msgid "Base z-index for the banner, overlay, modal and floating button. Increase it if another element covers the banner; lower it if the banner covers something it should not."
+msgid "-1 follows the banner (or the theme's buttons with the \"Like the site\" scheme)."
 msgstr ""
 
 #: admin/settings.php:548
-msgid "Light colors"
+msgid "Phones"
 msgstr ""
 
 #: admin/settings.php:552
-#: admin/settings.php:577
+msgid "Compact: about a fifth of the screen, Decline and Allow side by side"
+msgstr ""
+
+#: admin/settings.php:556
+msgid "Edge offset (px)"
+msgstr ""
+
+#: admin/settings.php:561
+msgid "Gap from the screen edges for the floating box layout."
+msgstr ""
+
+#: admin/settings.php:565
+msgid "Stacking (z-index base)"
+msgstr ""
+
+#: admin/settings.php:570
+msgid "Base z-index for the banner, overlay, modal and floating button. Increase it if another element covers the banner; lower it if the banner covers something it should not."
+msgstr ""
+
+#: admin/settings.php:575
+msgid "Light colors"
+msgstr ""
+
+#: admin/settings.php:579
+#: admin/settings.php:604
 msgid "Banner background"
 msgstr ""
 
-#: admin/settings.php:553
-#: admin/settings.php:578
+#: admin/settings.php:580
+#: admin/settings.php:605
 msgid "Text color"
 msgstr ""
 
-#: admin/settings.php:554
-#: admin/settings.php:579
+#: admin/settings.php:581
+#: admin/settings.php:606
 #: includes/languages.php:291
 msgid "Accept button"
 msgstr ""
 
-#: admin/settings.php:555
-#: admin/settings.php:580
+#: admin/settings.php:582
+#: admin/settings.php:607
 #: includes/languages.php:295
 msgid "Reject button"
 msgstr ""
 
-#: admin/settings.php:556
-#: admin/settings.php:581
-msgid "Button text"
-msgstr ""
-
-#: admin/settings.php:573
+#: admin/settings.php:600
 msgid "Dark colors"
 msgstr ""
 
-#: admin/settings.php:598
+#: admin/settings.php:625
 msgid "Floating settings button"
 msgstr ""
 
-#: admin/settings.php:599
+#: admin/settings.php:626
 msgid "A small icon-only button that lets visitors reopen the cookie settings after they have made a choice. It is automatically hidden while the banner or preferences dialog is open."
 msgstr ""
 
-#: admin/settings.php:602
+#: admin/settings.php:629
 msgid "Visibility"
 msgstr ""
 
-#: admin/settings.php:606
+#: admin/settings.php:633
 msgid "Show floating settings button on the site"
 msgstr ""
 
-#: admin/settings.php:608
+#: admin/settings.php:635
 msgid "Unchecking this hides the floating button completely — visitors will not see a way to reopen their cookie settings (unless you add the [lynbro_cookie_settings] shortcode somewhere)."
 msgstr ""
 
-#: admin/settings.php:630
+#: admin/settings.php:657
 msgid "Shape"
 msgstr ""
 
-#: admin/settings.php:635
+#: admin/settings.php:662
 msgid "Round"
 msgstr ""
 
-#: admin/settings.php:636
+#: admin/settings.php:663
 msgid "Rounded"
 msgstr ""
 
-#: admin/settings.php:637
+#: admin/settings.php:664
 msgid "Square"
 msgstr ""
 
-#: admin/settings.php:647
+#: admin/settings.php:674
 msgid "Size (px)"
 msgstr ""
 
-#: admin/settings.php:652
+#: admin/settings.php:679
 msgid "Width and height of the button (24–96). Default is 40."
 msgstr ""
 
-#: admin/settings.php:656
+#: admin/settings.php:683
 msgid "Offset from corner (px)"
 msgstr ""
 
-#: admin/settings.php:658
+#: admin/settings.php:685
 msgid "Horizontal"
 msgstr ""
 
-#: admin/settings.php:662
+#: admin/settings.php:689
 msgid "Vertical"
 msgstr ""
 
-#: admin/settings.php:669
+#: admin/settings.php:696
 msgid "Background color"
 msgstr ""
 
-#: admin/settings.php:676
+#: admin/settings.php:703
 msgid "Leave empty to use the Accept button color."
 msgstr ""
 
-#: admin/settings.php:680
+#: admin/settings.php:707
 msgid "Icon color"
 msgstr ""
 
-#: admin/settings.php:687
+#: admin/settings.php:714
 msgid "Leave empty to use the Button text color."
 msgstr ""
 
-#: admin/settings.php:691
+#: admin/settings.php:718
 msgid "Opacity"
 msgstr ""
 
-#: admin/settings.php:696
+#: admin/settings.php:723
 msgid "Resting transparency (0.2–1.0). The button becomes fully opaque on hover or focus. Default is 0.55."
 msgstr ""
 
-#: admin/settings.php:700
+#: admin/settings.php:727
 msgid "Accessible label"
 msgstr ""
 
-#: admin/settings.php:706
+#: admin/settings.php:733
 msgid "Used as the tooltip and screen-reader label. Leave empty for the translated default."
 msgstr ""
 
-#: admin/settings.php:710
+#: admin/settings.php:737
 msgid "Icon"
 msgstr ""
 
-#: admin/settings.php:714
+#: admin/settings.php:741
 msgid "Show the cookie icon (recommended). When off, the accessible label is shown as a small text button instead."
 msgstr ""
 
-#: admin/settings.php:723
+#: admin/settings.php:750
 msgid "Necessary cookies are always active and cannot be disabled. Choose which optional categories visitors can control."
 msgstr ""
 
-#: admin/settings.php:732
+#: admin/settings.php:753
+msgid "Which categories"
+msgstr ""
+
+#: admin/settings.php:756
+msgid "The ones ticked below"
+msgstr ""
+
+#: admin/settings.php:765
+msgid "Found on this site:"
+msgstr ""
+
+#: admin/settings.php:765
+msgid "nothing that needs consent"
+msgstr ""
+
+#: admin/settings.php:772
+msgid "Plugin default or your own"
+msgstr ""
+
+#: admin/settings.php:784
 #: includes/languages.php:318
-#: public/banner.php:631
+#: public/banner.php:682
 msgid "Always on"
 msgstr ""
 
-#: admin/settings.php:740
+#: admin/settings.php:792
 msgid "Enable this category"
 msgstr ""
 
-#: admin/settings.php:754
+#: admin/settings.php:806
 msgid "Automatic tracker blocking"
 msgstr ""
 
-#: admin/settings.php:758
+#: admin/settings.php:810
 msgid "Automatically block known third-party trackers (Google Analytics, GTM, Meta Pixel, Hotjar, Clarity, and more) until the matching category is granted."
 msgstr ""
 
-#: admin/settings.php:760
+#: admin/settings.php:812
 msgid "This complements manual script marking. All detection is local; no external request is made."
 msgstr ""
 
-#: admin/settings.php:764
+#: admin/settings.php:816
 msgid "Emoji images from WordPress.org"
 msgstr ""
 
-#: admin/settings.php:768
+#: admin/settings.php:820
 msgid "Do not load emoji images from WordPress.org; visitors see emoji in their own device font."
 msgstr ""
 
-#: admin/settings.php:770
+#: admin/settings.php:822
 msgid "WordPress swaps emoji for images hosted on WordPress.org in browsers without an emoji font, which sends the visitor's IP address to WordPress.org before any consent. On by default; the admin and the editor are not affected."
 msgstr ""
 
-#: admin/settings.php:774
+#: admin/settings.php:826
 msgid "Embed placeholders"
 msgstr ""
 
-#: admin/settings.php:778
+#: admin/settings.php:830
 msgid "Block embedded content (YouTube, Vimeo, Google Maps, social embeds, reCAPTCHA, and more) until consent, showing a tidy placeholder with an \"allow\" button."
 msgstr ""
 
-#: admin/settings.php:783
+#: admin/settings.php:835
 msgid "Embed consent category"
 msgstr ""
 
-#: admin/settings.php:795
+#: admin/settings.php:847
 msgid "Embeds are unblocked when the visitor grants this category (or clicks \"allow\" on the placeholder)."
 msgstr ""
 
-#: admin/settings.php:800
+#: admin/settings.php:852
 msgid "You can still block your own scripts manually:"
 msgstr ""
 
-#: admin/settings.php:809
+#: admin/settings.php:861
 msgid "Google Consent Mode v2"
 msgstr ""
 
-#: admin/settings.php:813
+#: admin/settings.php:865
 msgid "Enable Google Consent Mode v2 signals"
 msgstr ""
 
-#: admin/settings.php:816
+#: admin/settings.php:868
 msgid "Sets all consent signals to \"denied\" by default before consent, then updates them based on the visitor’s choice (ad_storage, analytics_storage, ad_user_data, ad_personalization, functionality_storage, personalization_storage, security_storage)."
 msgstr ""
 
-#: admin/settings.php:821
+#: admin/settings.php:873
 msgid "Google tags before consent"
 msgstr ""
 
-#: admin/settings.php:826
+#: admin/settings.php:878
 msgid "Basic: Google Analytics, Tag Manager and Google Ads wait until the visitor consents (recommended)"
 msgstr ""
 
-#: admin/settings.php:830
+#: admin/settings.php:882
 msgid "Advanced: Google tags load at once with every signal \"denied\" and send cookieless pings, which Google uses for conversion modelling"
 msgstr ""
 
-#: admin/settings.php:833
+#: admin/settings.php:885
 msgid "Advanced mode sets no Google cookies before consent, but the visitor’s browser does contact Google. Other trackers wait for consent in both modes."
 msgstr ""
 
-#: admin/settings.php:837
+#: admin/settings.php:889
 msgid "Microsoft consent signals"
 msgstr ""
 
-#: admin/settings.php:841
+#: admin/settings.php:893
 msgid "Send the choice to Microsoft Advertising (UET Consent Mode) and Microsoft Clarity"
 msgstr ""
 
-#: admin/settings.php:843
+#: admin/settings.php:895
 msgid "Microsoft requires these signals for visitors from the EEA, the UK and Switzerland. Both start as \"denied\" and follow the Marketing and Statistics categories."
 msgstr ""
 
-#: admin/settings.php:847
+#: admin/settings.php:899
 msgid "Remember the choice for (days)"
 msgstr ""
 
-#: admin/settings.php:852
+#: admin/settings.php:904
 msgid "Accepting and rejecting are both remembered this long; after that the banner asks again. 1 to 365 days, 365 by default."
 msgstr ""
 
-#: admin/settings.php:856
+#: admin/settings.php:908
 msgid "Global Privacy Control (GPC)"
 msgstr ""
 
-#: admin/settings.php:860
+#: admin/settings.php:912
 msgid "Honor the browser Global Privacy Control signal. In opt-out (US/CCPA) mode, visitors with GPC are automatically opted out and shown a visible confirmation (required by California from 2026)."
 msgstr ""
 
-#: admin/settings.php:865
+#: admin/settings.php:917
 msgid "CCPA / CPRA opt-out link"
 msgstr ""
 
-#: admin/settings.php:869
+#: admin/settings.php:921
 msgid "Show a \"Do Not Sell or Share My Personal Information\" link in opt-out mode."
 msgstr ""
 
-#: admin/settings.php:874
+#: admin/settings.php:926
 msgid "WP Consent API"
 msgstr ""
 
-#: admin/settings.php:878
+#: admin/settings.php:930
 msgid "Register as the consent provider for the WP Consent API plugin and notify other plugins of the visitor’s choice (functional, preferences, statistics, marketing)."
 msgstr ""
 
-#: admin/settings.php:895
+#: admin/settings.php:947
 msgid "Local consent log"
 msgstr ""
 
-#: admin/settings.php:899
+#: admin/settings.php:951
 msgid "Store a privacy-respecting proof of consent in your own database. No raw IP address is stored — only a salted, anonymised hash for de-duplication."
 msgstr ""
 
-#: admin/settings.php:904
+#: admin/settings.php:956
 msgid "Retention (days)"
 msgstr ""
 
-#: admin/settings.php:909
+#: admin/settings.php:961
 msgid "Records older than this are deleted automatically. Set to 0 to keep records indefinitely."
 msgstr ""
 
-#: admin/settings.php:925
+#: admin/settings.php:977
 msgid "Export settings"
 msgstr ""
 
-#: admin/settings.php:926
+#: admin/settings.php:978
 msgid "Download all settings as a JSON file to reuse on another site."
 msgstr ""
 
-#: admin/settings.php:929
+#: admin/settings.php:981
 #: includes/lynbro-core/lynbro-core.php:1649
 msgid "Export settings (JSON)"
 msgstr ""
 
-#: admin/settings.php:953
-#: admin/settings.php:961
+#: admin/settings.php:1005
+#: admin/settings.php:1013
 msgid "Import settings"
 msgstr ""
 
-#: admin/settings.php:960
+#: admin/settings.php:1012
 msgid "Importing overwrites your current settings."
 msgstr ""
 
-#: admin/settings.php:991
+#: admin/settings.php:1043
 msgid "Auto by region"
 msgstr ""
 
-#: admin/settings.php:992
+#: admin/settings.php:1044
 msgid "Opt-in everywhere"
 msgstr ""
 
-#: admin/settings.php:993
+#: admin/settings.php:1045
 msgid "Opt-out everywhere"
 msgstr ""
 
-#: admin/settings.php:1006
+#: admin/settings.php:1058
 msgid "Your consent banner is live"
 msgstr ""
 
-#: admin/settings.php:1007
+#: admin/settings.php:1059
 msgid "It works out of the box with GDPR-ready defaults — an equal Reject button and non-essential cookies blocked until consent."
 msgstr ""
 
-#: admin/settings.php:1011
+#: admin/settings.php:1063
 msgid "Legal mode"
 msgstr ""
 
-#: admin/settings.php:1015
+#: admin/settings.php:1067
 msgid "Consent Mode v2"
 msgstr ""
 
-#: admin/settings.php:1016
-#: admin/settings.php:1020
+#: admin/settings.php:1068
+#: admin/settings.php:1072
 msgid "On"
 msgstr ""
 
-#: admin/settings.php:1016
-#: admin/settings.php:1020
+#: admin/settings.php:1068
+#: admin/settings.php:1072
 msgid "Off"
 msgstr ""
 
-#: admin/settings.php:1019
+#: admin/settings.php:1071
 msgid "Auto-block trackers"
 msgstr ""
 
-#: admin/settings.php:1023
+#: admin/settings.php:1075
 msgid "Policy URL"
 msgstr ""
 
-#: admin/settings.php:1025
+#: admin/settings.php:1077
 msgid "Set"
 msgstr ""
 
-#: admin/settings.php:1027
+#: admin/settings.php:1079
 msgid "Add your privacy policy link"
 msgstr ""
 
-#: admin/settings.php:1047
+#: admin/settings.php:1099
 msgid "Recent consent records"
 msgstr ""
 
 #. translators: %d: total number of consent records.
-#: admin/settings.php:1052
+#: admin/settings.php:1104
 #, php-format
 msgid "Total records: %d (showing the 50 most recent)."
 msgstr ""
 
-#: admin/settings.php:1057
+#: admin/settings.php:1109
 msgid "Export CSV"
 msgstr ""
 
-#: admin/settings.php:1063
+#: admin/settings.php:1115
 msgid "Date (UTC)"
 msgstr ""
 
-#: admin/settings.php:1064
+#: admin/settings.php:1116
 msgid "Method"
 msgstr ""
 
-#: admin/settings.php:1068
+#: admin/settings.php:1120
 msgid "Region"
 msgstr ""
 
-#: admin/settings.php:1073
+#: admin/settings.php:1125
 msgid "No consent records yet."
 msgstr ""
 
@@ -1172,25 +1496,25 @@ msgid "Too many requests."
 msgstr ""
 
 #. translators: %s: name of the embedded service, e.g. YouTube.
-#: includes/embeds.php:224
+#: includes/embeds.php:227
 #, php-format
 msgid "Content from %s is blocked"
 msgstr ""
 
 #. translators: %s: name of the embedded service, e.g. YouTube.
-#: includes/embeds.php:226
+#: includes/embeds.php:229
 #, php-format
 msgid "To view this content from %s, you need to accept the relevant cookies. The provider may set cookies and collect personal data."
 msgstr ""
 
 #. translators: %s: name of the embedded service, e.g. YouTube.
-#: includes/embeds.php:228
+#: includes/embeds.php:231
 #, php-format
 msgid "Load content from %s"
 msgstr ""
 
 #. translators: %s: name of the embedded service, e.g. YouTube.
-#: includes/embeds.php:230
+#: includes/embeds.php:233
 #, php-format
 msgid "Always allow %s"
 msgstr ""
@@ -1268,7 +1592,7 @@ msgid "Manage-preferences button"
 msgstr ""
 
 #: includes/languages.php:302
-#: public/banner.php:648
+#: public/banner.php:699
 msgid "Save preferences"
 msgstr ""
 
@@ -1277,7 +1601,7 @@ msgid "Save-preferences button"
 msgstr ""
 
 #: includes/languages.php:306
-#: public/banner.php:597
+#: public/banner.php:648
 msgid "Read more"
 msgstr ""
 
@@ -1286,7 +1610,7 @@ msgid "\"Read more\" link"
 msgstr ""
 
 #: includes/languages.php:310
-#: public/banner.php:594
+#: public/banner.php:645
 msgid "Show more"
 msgstr ""
 
@@ -1737,6 +2061,7 @@ msgid "Reset to defaults"
 msgstr ""
 
 #: includes/onboarding.php:30
+#: includes/presets.php:66
 msgid "Settings"
 msgstr ""
 
@@ -1749,6 +2074,7 @@ msgid "No thanks, don’t show this again"
 msgstr ""
 
 #: includes/options.php:60
+#: includes/presets.php:204
 msgid "Necessary"
 msgstr ""
 
@@ -1769,6 +2095,7 @@ msgid "Help us understand how visitors interact with the website by collecting a
 msgstr ""
 
 #: includes/options.php:78
+#: includes/presets.php:212
 msgid "Marketing"
 msgstr ""
 
@@ -1776,17 +2103,80 @@ msgstr ""
 msgid "Used to track visitors across websites to display relevant advertising and measure campaign effectiveness."
 msgstr ""
 
-#: includes/options.php:259
+#: includes/options.php:287
 msgid "We value your privacy"
 msgstr ""
 
-#: includes/options.php:272
+#: includes/options.php:302
 msgid "We use cookies to enhance your browsing experience, serve personalized content and analyze our traffic. You can accept all cookies, reject non-essential ones, or manage your preferences."
 msgstr ""
 
-#: includes/options.php:511
+#: includes/options.php:557
+#: includes/presets.php:224
 #: includes/shortcode.php:32
 msgid "Cookie settings"
+msgstr ""
+
+#: includes/presets.php:56
+msgid "We only use cookies that the site needs to work and to remember your choices (such as language). Our visitor statistics are cookie-free and store nothing on your device. We do not use cookies for marketing or to follow you across other sites."
+msgstr ""
+
+#: includes/presets.php:57
+msgid "The site works without cookies beyond the necessary ones. If you want to use the chat, the provider sets its own cookies — only if you say yes. Our statistics are cookie-free."
+msgstr ""
+
+#: includes/presets.php:58
+msgid "The site works without cookies beyond the necessary ones. If you want to watch videos and maps, the provider sets its own cookies — only if you say yes. Our statistics are cookie-free."
+msgstr ""
+
+#: includes/presets.php:59
+msgid "The site works without cookies beyond the necessary ones. If you want to use the chat or watch videos and maps, the provider sets its own cookies — only if you say yes. Our statistics are cookie-free."
+msgstr ""
+
+#: includes/presets.php:62
+msgid "Cookies on this site"
+msgstr ""
+
+#: includes/presets.php:64
+msgid "Allow"
+msgstr ""
+
+#: includes/presets.php:65
+msgid "Decline"
+msgstr ""
+
+#: includes/presets.php:79
+#: includes/presets.php:210
+msgid "Chat"
+msgstr ""
+
+#: includes/presets.php:80
+msgid "The chat is run by an outside provider. It loads, and sets the provider's cookies, only when you allow it."
+msgstr ""
+
+#: includes/presets.php:83
+#: includes/presets.php:211
+msgid "Content from others (video, maps)"
+msgstr ""
+
+#: includes/presets.php:84
+msgid "Videos and maps come from their providers, who set their own cookies. They load only when you allow them; until then you see a placeholder."
+msgstr ""
+
+#: includes/presets.php:200
+msgid "This page lists what the site stores on your device and why. Cookies from outside services are set only after you allow them."
+msgstr ""
+
+#: includes/presets.php:205
+msgid "remembers your cookie choice; set only when you make one."
+msgstr ""
+
+#: includes/presets.php:206
+msgid "remembers the language you chose; set only when you pick one."
+msgstr ""
+
+#: includes/presets.php:221
+msgid "only after you allow it."
 msgstr ""
 
 #: includes/stats.php:156
@@ -1797,15 +2187,15 @@ msgstr ""
 msgid "Once Weekly"
 msgstr ""
 
-#: public/banner.php:157
+#: public/banner.php:184
 msgid "We detected a Global Privacy Control signal and automatically opted you out of non-essential cookies."
 msgstr ""
 
-#: public/banner.php:158
-#: public/banner.php:582
+#: public/banner.php:185
+#: public/banner.php:633
 msgid "Choose language"
 msgstr ""
 
-#: public/banner.php:608
+#: public/banner.php:659
 msgid "Do Not Sell or Share My Personal Information"
 msgstr ""

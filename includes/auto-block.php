@@ -53,6 +53,12 @@ function lynbro_cookie_consent_auto_block_tag( $tag, $handle, $src ) {
 
 	$category = isset( $catalog[ $match ]['category'] ) ? sanitize_key( $catalog[ $match ]['category'] ) : 'marketing';
 
+	// Auto mode: a tracker the site really loads makes its category part of the
+	// banner from now on (and so it is blocked on this very request too).
+	if ( function_exists( 'lynbro_cookie_consent_detect_observe' ) && 'auto' === lynbro_cookie_consent_get_option( 'categories_mode', 'manual' ) ) {
+		lynbro_cookie_consent_detect_observe( $category, (string) ( $catalog[ $match ]['name'] ?? $match ) );
+	}
+
 	// Only gate categories the visitor actually controls.
 	if ( ! lynbro_cookie_consent_category_is_active( $category ) ) {
 		return $tag;
@@ -87,9 +93,12 @@ add_filter( 'script_loader_tag', 'lynbro_cookie_consent_auto_block_tag', 20, 3 )
  */
 function lynbro_cookie_consent_gatekeeper_patterns() {
 	$out = array();
+	// Auto mode: every catalog tracker stays blocked, whether or not the banner
+	// offers its category yet (a snippet added later must not slip through).
+	$auto = 'auto' === lynbro_cookie_consent_get_option( 'categories_mode', 'manual' );
 	foreach ( lynbro_cookie_consent_blocking_catalog() as $entry ) {
 		$category = isset( $entry['category'] ) ? sanitize_key( $entry['category'] ) : 'marketing';
-		if ( 'necessary' === $category || ! lynbro_cookie_consent_category_is_active( $category ) ) {
+		if ( 'necessary' === $category || ( ! $auto && ! lynbro_cookie_consent_category_is_active( $category ) ) ) {
 			continue;
 		}
 		foreach ( isset( $entry['patterns'] ) ? (array) $entry['patterns'] : array() as $pattern ) {

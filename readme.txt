@@ -4,7 +4,7 @@ Tags: cookie consent, cookie banner, cookie notice, gdpr, consent mode
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -334,6 +334,14 @@ screen makes.
 
 == Changelog ==
 
+= 0.6.0 =
+* Multisite: network settings under Network Admin → Settings → Cookie Consent. Defaults for every site, values set for one site, and every change shown first as "before → after" per site, then applied. A site's own screen now stores only what differs from the network, so later network changes still reach it. The same from WP-CLI: `wp lynbro-cookie network status|get|set|unset|reset` with `--site` and `--dry-run`.
+* Categories "Only what the site really uses": the banner offers only what the site loads — a chat in Lynbro Floating Buttons, embedded video and maps, tags in Lynbro Tags, and trackers the automatic blocker meets on a page. With nothing that needs consent there is no banner at all; trackers stay blocked, and the cookie link on the page leads to the cookie declaration. `wp lynbro-cookie detect`.
+* Honest category names when the purpose is known: "Chat (Chatwoot)", "Content from others (video, maps)".
+* Ready-made short texts (setting "Texts"): they name only what the site uses, in every bundled language. Your own title and description still win.
+* Look: font (as the page, theme body or heading font, system), button corner radius, and a compact phone layout (on by default): about a fifth of the screen, Decline and Allow side by side and the same size. On wider screens Decline and Allow get the same width too.
+* Cookie declaration: shortcode `[lynbro_cookie_declaration]` (what is stored and why, in the page language, with a settings button when there is something to choose) and `wp lynbro-cookie declaration-page` to create the page, one per language with Lynbro Translate.
+
 = 0.5.0 =
 * Important — geo mode behind a page cache: the consent model is chosen from the visitor's country, and a cached page made for a visitor from the US (opt-out: trackers run until they object) could be served to visitors in Europe. Such pages are now marked as not cacheable for WP Rocket, LiteSpeed, W3TC, WP Super Cache, nginx fastcgi_cache, Cloudflare and Lynbro Cache, and the banner always uses opt-in for a visitor whose time zone is in Europe. Opt-in pages stay cacheable.
 * New: Microsoft consent signals — UET Consent Mode (ad_storage, default denied) and Microsoft Clarity consentv2, following the Marketing and Statistics categories. Microsoft requires them for the EEA, the UK and Switzerland. Setting on the Consent Mode tab, on by default.
@@ -404,7 +412,7 @@ screen makes.
 
 = 0.4.13 =
 * Shared Lynbro admin 1.1.0: after two weeks of use and a first success (for example settings saved), this plugin's own screen asks once, politely and without stars, whether it is doing its job. Answers are per user: "Maybe later" or "Don't ask again", and only one Lynbro plugin asks in any 30 days.
-* A small "Suggested for this site" block under the plugin's main screen lists Lynbro plugins that fit what the site already uses (WooCommerce, forms, a Danish setup …), with the reason. It can be hidden; nothing installs on its own and nothing is sent anywhere.
+* A small "Suggested for this site" block under the plugin's main screen lists Lynbro plugins that fit what the site already uses (WooCommerce, forms, a Danish setup …), with the reason. It can be hidden; nothing installs on its own, and the block makes no request of its own.
 * Tab labels on Lynbro screens meet WCAG AA contrast.
 * Lynbro admin screens now read the plugin's bundled translations (languages/) when WordPress has no language pack for it, so a Danish admin sees Danish instead of English.
 
@@ -529,6 +537,9 @@ screen makes.
   Mode v2, geo-aware consent modes, shortcode, accessibility, English + Danish.
 
 == Upgrade Notice ==
+
+= 0.6.0 =
+Network settings for multisite, a banner only where something needs consent, short texts, and a compact phone layout.
 
 = 0.4.28 =
 Fixes an unstyled banner on sites that merge CSS files (Autoptimize, WP Rocket, LiteSpeed Cache).

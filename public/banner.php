@@ -58,6 +58,29 @@ function lynbro_cookie_consent_cookie_scope() {
 }
 
 /**
+ * Address of the cookie declaration page in the page's language ('' = none).
+ *
+ * @return string
+ */
+function lynbro_cookie_consent_declaration_url() {
+	$id = (int) lynbro_cookie_consent_get_option( 'declaration_page', 0 );
+	if ( $id && function_exists( 'lynbro_translate_get_post_translations' ) && function_exists( 'lynbro_translate_current_language' ) ) {
+		$translations = (array) lynbro_translate_get_post_translations( $id );
+		$lang         = (string) lynbro_translate_current_language();
+		if ( isset( $translations[ $lang ] ) ) {
+			$id = (int) $translations[ $lang ];
+		}
+	}
+	$url = $id && 'publish' === get_post_status( $id ) ? (string) get_permalink( $id ) : '';
+	/**
+	 * Address of the cookie declaration page.
+	 *
+	 * @param string $url Address ('' = none).
+	 */
+	return (string) apply_filters( 'lynbro_cookie_consent_declaration_url', $url );
+}
+
+/**
  * Decide whether the banner should be loaded for the current request.
  *
  * @return bool
@@ -137,6 +160,10 @@ function lynbro_cookie_consent_frontend_config() {
 		// WP Consent API bridge.
 		'wpConsentApi'    => ! empty( $options['wp_consent_api'] ),
 		'wpcaMap'         => function_exists( 'lynbro_cookie_consent_wpca_category_map' ) ? lynbro_cookie_consent_wpca_category_map() : array(),
+		// Auto mode with nothing that needs consent: no banner; the cookie links
+		// on the page lead to the declaration instead of opening the settings.
+		'noBanner'        => ! lynbro_cookie_consent_banner_needed(),
+		'declarationUrl'  => lynbro_cookie_consent_declaration_url(),
 		// Page language (cache-safe: tied to the URL via get_locale / multilingual plugins).
 		'lang'            => function_exists( 'lynbro_cookie_consent_current_locale' ) ? lynbro_cookie_consent_current_locale() : ( function_exists( 'determine_locale' ) ? determine_locale() : get_locale() ),
 		// The page language comes from a multilingual plugin (URL): it wins over the
@@ -373,6 +400,26 @@ function lynbro_cookie_consent_build_inline_css() {
 	$offset = (int) $options['banner_offset'];
 	$geometry .= sprintf( '--lynbro-cc-offset:%dpx;', $offset );
 
+	// Font and button corners (0.6.0). Later in the same rule than the "site"
+	// scheme's values, so an explicit choice wins over the theme's.
+	$fonts = array(
+		'system'        => 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',
+		'theme-body'    => 'var(--wp--preset--font-family--body,inherit)',
+		'theme-heading' => 'var(--wp--preset--font-family--display,var(--wp--preset--font-family--heading,inherit))',
+	);
+	$font = (string) ( $options['font'] ?? 'inherit' );
+	if ( isset( $fonts[ $font ] ) ) {
+		$geometry .= '--lynbro-cc-font:' . $fonts[ $font ] . ';--lynbro-cc-font-display:' . $fonts[ $font ] . ';';
+	}
+	$font_heading = (string) ( $options['font_heading'] ?? 'inherit' );
+	if ( isset( $fonts[ $font_heading ] ) ) {
+		$geometry .= '--lynbro-cc-font-display:' . $fonts[ $font_heading ] . ';';
+	}
+	$geometry .= sprintf( '--lynbro-cc-edge-width:%dpx;', max( 1, min( 8, (int) ( $options['edge_width'] ?? 2 ) ) ) );
+	if ( (int) ( $options['button_radius'] ?? -1 ) >= 0 ) {
+		$geometry .= sprintf( '--lynbro-cc-btn-radius:%dpx;', (int) $options['button_radius'] );
+	}
+
 	if ( (int) $options['banner_max_width'] > 0 ) {
 		$geometry .= sprintf( '--lynbro-cc-max-width:%dpx;', (int) $options['banner_max_width'] );
 		$geometry .= sprintf( '--lynbro-cc-modal-width:%dpx;', (int) $options['banner_max_width'] );
@@ -521,8 +568,8 @@ add_action( 'wp_enqueue_scripts', 'lynbro_cookie_consent_register_cache_exclusio
  * @return void
  */
 function lynbro_cookie_consent_render_banner() {
-	if ( ! lynbro_cookie_consent_should_show() ) {
-		return;
+	if ( ! lynbro_cookie_consent_should_show() || ! lynbro_cookie_consent_banner_needed() ) {
+		return; // Auto mode with nothing that needs consent: no banner at all.
 	}
 
 	$options    = lynbro_cookie_consent_get_options();
@@ -568,6 +615,10 @@ function lynbro_cookie_consent_render_banner() {
 	if ( is_rtl() ) {
 		$wrapper_class .= ' lynbro-cc--rtl';
 	}
+	if ( ! empty( $options['mobile_compact'] ) ) {
+		$wrapper_class .= ' lynbro-cc--compact';
+	}
+	$wrapper_class .= ' lynbro-cc--edge-' . sanitize_html_class( (string) ( $options['edge'] ?? 'shadow' ) );
 
 	ob_start();
 	?>
@@ -675,7 +726,7 @@ add_action( 'wp_footer', 'lynbro_cookie_consent_render_banner' );
  * @return void
  */
 function lynbro_cookie_consent_render_float_button() {
-	if ( ! lynbro_cookie_consent_should_show() ) {
+	if ( ! lynbro_cookie_consent_should_show() || ! lynbro_cookie_consent_banner_needed() ) {
 		return;
 	}
 	$options = lynbro_cookie_consent_get_options();

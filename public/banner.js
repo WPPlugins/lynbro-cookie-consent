@@ -1006,6 +1006,17 @@
 		bindEmbedButtons();
 
 		if ( ! root ) {
+			// No banner on this site (nothing that needs consent): the page's
+			// cookie links lead to the declaration instead of opening settings.
+			if ( cfg.noBanner && cfg.declarationUrl ) {
+				document.addEventListener( 'click', function ( e ) {
+					var opener = e.target.closest ? e.target.closest( '[data-lynbro-cc-open]' ) : null;
+					if ( opener ) {
+						e.preventDefault();
+						window.location.href = cfg.declarationUrl;
+					}
+				} );
+			}
 			return;
 		}
 		dialog = root.querySelector( '.lynbro-cc__dialog' );

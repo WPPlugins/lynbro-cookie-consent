@@ -158,6 +158,25 @@ function lynbro_cookie_consent_default_options() {
 
 		// Categories enabled by the site owner (necessary always on).
 		'categories'     => array( 'preferences', 'statistics', 'marketing' ),
+		// manual = the categories above; auto = only what the site really uses
+		// (chat, embedded video and maps, ad and statistics tags), found by
+		// includes/detect.php. With nothing found there is no banner at all,
+		// trackers stay blocked, and the cookie link leads to the declaration.
+		'categories_mode' => 'manual',
+
+		// Ready-made texts: '' = the plugin defaults or your own title/description;
+		// lean = short texts that name only what the site uses (da/en/uk).
+		'text_preset'    => '',
+
+		// Look (CSS variables; 0/'' = stylesheet default).
+		'font'           => 'inherit', // inherit|system|theme-body|theme-heading.
+		'font_heading'   => 'inherit', // Title font; inherit = as 'font'.
+		'edge'           => 'shadow',  // shadow|line|none: how the banner stands off the page.
+		'edge_width'     => 2,         // px, the line with edge=line (accent colour).
+		'button_radius'  => -1,        // px; -1 = follow banner_radius / theme.
+		'mobile_compact' => 1,         // Phones: one short line, equal buttons side by side (~20% of the screen).
+		// Page with the cookie declaration ([lynbro_cookie_declaration]); 0 = none.
+		'declaration_page' => 0,
 
 		// Floating re-open button (icon-only by default).
 		'float_button'           => 1,
@@ -233,7 +252,15 @@ function lynbro_cookie_consent_get_options() {
 	if ( ! is_array( $stored ) ) {
 		$stored = array();
 	}
-	return wp_parse_args( $stored, lynbro_cookie_consent_default_options() );
+	$options = wp_parse_args( $stored, lynbro_cookie_consent_default_options() );
+
+	/**
+	 * Filter the effective settings of this site (after its own stored values):
+	 * network overrides for one site, the categories found in auto mode.
+	 *
+	 * @param array $options Settings.
+	 */
+	return (array) apply_filters( 'lynbro_cookie_consent_options', $options );
 }
 
 /**
@@ -256,7 +283,8 @@ function lynbro_cookie_consent_get_option( $key, $default = '' ) {
 function lynbro_cookie_consent_get_title() {
 	$title = (string) lynbro_cookie_consent_get_option( 'title', '' );
 	if ( '' === trim( $title ) ) {
-		$title = __( 'We value your privacy', 'lynbro-cookie-consent' );
+		$lean  = function_exists( 'lynbro_cookie_consent_lean_text' ) ? lynbro_cookie_consent_lean_text( 'title' ) : '';
+		$title = '' !== $lean ? $lean : __( 'We value your privacy', 'lynbro-cookie-consent' );
 	}
 	return $title;
 }
@@ -268,7 +296,9 @@ function lynbro_cookie_consent_get_title() {
  */
 function lynbro_cookie_consent_get_description() {
 	$desc = (string) lynbro_cookie_consent_get_option( 'description', '' );
-	if ( '' === trim( $desc ) ) {
+	if ( '' === trim( $desc ) && function_exists( 'lynbro_cookie_consent_lean_text' ) && '' !== lynbro_cookie_consent_lean_text( 'description' ) ) {
+		$desc = lynbro_cookie_consent_lean_text( 'description' );
+	} elseif ( '' === trim( $desc ) ) {
 		$desc = __( 'We use cookies to enhance your browsing experience, serve personalized content and analyze our traffic. You can accept all cookies, reject non-essential ones, or manage your preferences.', 'lynbro-cookie-consent' );
 	}
 	return $desc;
@@ -438,6 +468,22 @@ function lynbro_cookie_consent_sanitize_options( $input ) {
 	} else {
 		$clean['telemetry_enabled'] = ! empty( $current_d['telemetry_enabled'] ) ? 1 : 0;
 	}
+
+	// Categories mode, text preset, look (0.6.0).
+	$cmode                    = isset( $input['categories_mode'] ) ? sanitize_key( $input['categories_mode'] ) : $defaults['categories_mode'];
+	$clean['categories_mode'] = in_array( $cmode, array( 'manual', 'auto' ), true ) ? $cmode : 'manual';
+	$preset                   = isset( $input['text_preset'] ) ? sanitize_key( $input['text_preset'] ) : $defaults['text_preset'];
+	$clean['text_preset']     = in_array( $preset, array( '', 'lean' ), true ) ? $preset : '';
+	$font                     = isset( $input['font'] ) ? sanitize_key( $input['font'] ) : $defaults['font'];
+	$clean['font']            = in_array( $font, array( 'inherit', 'system', 'theme-body', 'theme-heading' ), true ) ? $font : 'inherit';
+	$fhead                    = isset( $input['font_heading'] ) ? sanitize_key( $input['font_heading'] ) : $defaults['font_heading'];
+	$clean['font_heading']    = in_array( $fhead, array( 'inherit', 'system', 'theme-body', 'theme-heading' ), true ) ? $fhead : 'inherit';
+	$edge                     = isset( $input['edge'] ) ? sanitize_key( $input['edge'] ) : $defaults['edge'];
+	$clean['edge']            = in_array( $edge, array( 'shadow', 'line', 'none' ), true ) ? $edge : 'shadow';
+	$clean['edge_width']      = isset( $input['edge_width'] ) ? max( 1, min( 8, absint( $input['edge_width'] ) ) ) : (int) $defaults['edge_width'];
+	$clean['button_radius']   = isset( $input['button_radius'] ) && '' !== (string) $input['button_radius'] ? max( -1, min( 40, (int) $input['button_radius'] ) ) : (int) $defaults['button_radius'];
+	$clean['mobile_compact']  = array_key_exists( 'mobile_compact', $input ) ? ( empty( $input['mobile_compact'] ) ? 0 : 1 ) : (int) $defaults['mobile_compact'];
+	$clean['declaration_page'] = isset( $input['declaration_page'] ) ? absint( $input['declaration_page'] ) : (int) $defaults['declaration_page'];
 
 	// Languages (Wave C). These are normally managed by a dedicated form
 	// (admin-post handler), so when they are absent from the submitted input
